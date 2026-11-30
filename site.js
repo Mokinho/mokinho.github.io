@@ -2,6 +2,40 @@
   var doc = document.documentElement;
   doc.classList.add('js');
 
+  // Preloader: wipe the logo in, hold, then zoom through the white badge into the page
+  var pl = document.getElementById('preloader');
+  if (pl && pl.animate) {
+    doc.classList.add('is-loading');
+    var logo = pl.querySelector('.pl-logo');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finish = function () { pl.classList.add('is-done'); doc.classList.remove('is-loading'); };
+    var play = function () {
+      if (play.done) return; play.done = true;
+      if (reduce) {
+        logo.style.clipPath = 'none';
+        logo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'both' });
+        pl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 900, fill: 'forwards' }).onfinish = finish;
+        return;
+      }
+      var expoInOut = 'cubic-bezier(.87, 0, .13, 1)';  // AE exponential in-out
+      // 1. diagonal wipe + settle
+      logo.animate([
+        { clipPath: 'polygon(0 0, 0 0, -20% 100%, -20% 100%)', transform: 'scale(.86) translateY(18px)', opacity: .4 },
+        { clipPath: 'polygon(0 0, 120% 0, 100% 100%, -20% 100%)', transform: 'scale(1) translateY(0)', opacity: 1 }
+      ], { duration: 1100, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
+      // 2. anticipation, then 3. dive into the white
+      var dive = logo.animate([
+        { transform: 'scale(1)', offset: 0 },
+        { transform: 'scale(.94)', offset: .22, easing: expoInOut },
+        { transform: 'scale(22)', offset: 1 }
+      ], { duration: 1300, delay: 1550, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'forwards' });
+      // 4. white fills the screen, fade the layer away to reveal the page
+      pl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 2650, easing: 'ease-out', fill: 'forwards' }).onfinish = finish;
+    };
+    if (logo.complete && logo.naturalWidth) play();
+    else { logo.addEventListener('load', play); logo.addEventListener('error', finish); setTimeout(function () { if (!play.done) { play.done = true; finish(); } }, 4000); }
+  }
+
   // Fade sections in as they enter the viewport
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
