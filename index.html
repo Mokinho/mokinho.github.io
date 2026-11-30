@@ -5,943 +5,292 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Faiq Zharfan — Senior WordPress / PHP Developer</title>
 <meta name="description" content="Portfolio of Faiq Zharfan — Senior WordPress / PHP Developer with 6+ years of experience delivering and operating 40+ production websites. WordPress, WooCommerce, hosting, performance & technical SEO.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=5">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800;125,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261104-archivo-mobile-gap">
-<link rel="stylesheet" href="accent.css?v=20261111-hotpink-bg">
-<link rel="stylesheet" href="play-cards.css?v=20261118">
-<link rel="stylesheet" href="skill-cards.css?v=20261118">
-<link rel="stylesheet" href="work-cards.css?v=20261118">
-<link rel="stylesheet" href="clients.css?v=20261118b">
-<link rel="stylesheet" href="more-cards.css?v=20261118">
-<link rel="stylesheet" href="hero-mc.css?v=20261118c">
-<link rel="stylesheet" href="about-mc.css?v=20261118b">
-<link rel="stylesheet" href="footer-mc.css?v=20261118">
-<script>(function(d){d.classList.add('intro');setTimeout(function(){if(!document.querySelector('.hero-sub.is-split'))d.classList.remove('intro');},4500);})(document.documentElement);</script>
+<link rel="stylesheet" href="site.css?v=20261130">
+<script src="site.js?v=20261130" defer></script>
 </head>
-<body class="cosmic-journey">
-<div class="cosmic-sky" aria-hidden="true"><span class="cosmic-stars"></span><span class="cosmic-haze"></span></div>
-<div class="journey-rocket" aria-hidden="true"><svg viewBox="0 0 52 100" fill="none"><path class="rocket-flame" d="M20 72Q26 110 32 72" fill="#72dcff"/><path d="M14 61L5 80L18 74M38 61L47 80L34 74" fill="#3579ff"/><path d="M26 6C9 24 12 54 18 74H34C40 54 43 24 26 6Z" fill="#e6f8ff"/><path d="M26 6C19 13 16 22 15 30H37C36 22 33 13 26 6Z" fill="#347cff"/><circle cx="26" cy="41" r="8" fill="#0b2860" stroke="#72dcff" stroke-width="3"/><path d="M18 67H34" stroke="#145cff" stroke-width="3"/></svg></div>
-
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header" id="header">
-  <div class="shell header-inner">
-    <a href="#top" class="logo" aria-label="Faiq Zharfan — home">
-      <img src="assets/logo-mark-192.png?v=5" alt="" width="44" height="44">
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#top" data-nav class="active">Home</a></li>
-        <li><a href="#about" data-nav>About</a></li>
-        <li><a href="#work" data-nav>Work</a></li>
-        <li><a href="#playground" data-nav>Playground</a></li>
-        <li><a href="#skills" data-nav>Skills</a></li>
-        <li><a href="#faq" data-nav>FAQs</a></li>
-        <li><a href="#contact" data-nav>Contact</a></li>
-      </ul>
-    </nav>
-    <a href="#contact" class="btn btn-accent header-cta">Let's talk</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+<header class="globalnav" id="top-nav">
+  <nav class="gn-inner" aria-label="Primary">
+    <a class="gn-logo" href="#top" aria-label="Faiq Zharfan — home"><img src="assets/logo-mark-192.png?v=5" alt="" width="22" height="22"></a>
+    <ul class="gn-links" id="gn-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="gn-cta" href="#contact">Let's talk</a>
+    <button class="gn-toggle" type="button" aria-expanded="false" aria-controls="gn-links" aria-label="Menu"><span></span><span></span></button>
+  </nav>
 </header>
 
-<main id="main" class="shell">
+<main id="main">
 
-  <!-- TOP -->
+  <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-media" aria-hidden="true">
-      <span class="hero-grid"></span>
-      <span class="glow g1"></span>
-      <span class="glow g2"></span>
-      <canvas class="particles" id="particles"></canvas>
+    <p class="eyebrow">Senior WordPress / PHP Developer</p>
+    <h1 class="headline-hero">Fast. Secure.<br>Built to grow.</h1>
+    <p class="hero-sub">I build, host and grow WordPress &amp; WooCommerce sites — from first commit to page-one rankings.</p>
+    <div class="cta-row">
+      <a class="button" href="#work">View work</a>
+      <a class="link-chevron" href="#contact">Let's talk</a>
     </div>
+    <figure class="hero-media reveal">
+      <img src="assets/projects/yokohama.jpg" alt="Yokohama Tyre Malaysia tyre finder built by Faiq" width="1600" height="1000">
+    </figure>
+    <p class="hero-trust">6+ years · 40+ sites live · Trusted by teams across Malaysia &amp; Singapore</p>
+  </section>
 
-    <div class="hero-stage hero-stage--mc">
-      <div class="hero-copy">
-        <p class="pill pill-accent reveal">Senior WordPress / PHP Developer · 6+ Years</p>
-        <h1 class="reveal hero-title" id="heroTitle">
-          <span class="hero-title-text">I build websites that are fast, <span class="hl">secure</span> &amp; built to grow.</span>
-          <span class="hero-title-fx" aria-hidden="true"></span>
-        </h1>
-        <p class="hero-sub reveal">
-          Senior Web Developer at Sterrific in Kuala Lumpur. I build, host and grow
-          WordPress &amp; WooCommerce sites — from first commit to page-one rankings.
-        </p>
-        <div class="btn-row reveal">
-          <a href="#work" class="btn btn-accent">View work</a>
-          <a href="#contact" class="btn btn-talk">Let's talk</a>
-          <a href="assets/Muhammad_Faiq_Zharfan_Johari_CV_2026.pdf?v=20261104" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Resume ↗</a>
-        </div>
-        <div class="hero-trust reveal">
-          <img class="hero-trust-avatar" src="assets/avatar-circle.png" alt="" width="44" height="44">
-          <p class="hero-trust-text"><strong>6+ yrs · 40+ sites live</strong><span>Trusted by teams across Malaysia &amp; Singapore</span></p>
-          <ul class="hero-trust-logos" aria-label="Selected clients"><li><img src="assets/logos/yokohama.png" alt="Yokohama Tyre Malaysia" height="22" width="131" loading="lazy"></li><li><img src="assets/logos/uosm.png" alt="University of Southampton Malaysia" height="22" width="66" loading="lazy"></li><li><img src="assets/logos/hyperack.png" alt="Hyperack" height="22" width="135" loading="lazy"></li><li><img src="assets/logos/presto.png" alt="Presto Universal" height="22" width="65" loading="lazy"></li></ul>
-        </div>
-      </div>
-
-      <a class="hero-visual" href="#work" aria-label="See selected work">
-        <svg class="squiggle sq-1" viewBox="0 0 160 150" aria-hidden="true"><path d="M20 30 C 70 -10, 150 20, 130 70 C 115 110, 60 110, 70 80 C 78 58, 118 70, 110 128"/><path d="M92 112 L110 130 L126 108"/></svg>
-        <span class="hv-glow" aria-hidden="true"></span>
-        <span class="hv-stack" aria-hidden="true">
-          <figure class="hv-win" data-pos="0" data-name="Yokohama Tyre Malaysia" style="--wk:255,72,72"><span class="hv-bar"><span class="sel-dots"><i></i><i></i><i></i></span><span class="hv-url">yokohamatyre.com.my</span><span class="sel-live"><i></i>Live</span></span><span class="hv-shot"><img src="assets/projects/yokohama.jpg" alt="" loading="eager" decoding="async"></span></figure>
-          <figure class="hv-win" data-pos="1" data-name="Sterrific" style="--wk:255,46,120"><span class="hv-bar"><span class="sel-dots"><i></i><i></i><i></i></span><span class="hv-url">sterrific.com.my</span><span class="sel-live"><i></i>Live</span></span><span class="hv-shot"><img src="assets/projects/sterrific.png" alt="" loading="eager" decoding="async"></span></figure>
-          <figure class="hv-win" data-pos="2" data-name="3D Resources" style="--wk:255,170,40"><span class="hv-bar"><span class="sel-dots"><i></i><i></i><i></i></span><span class="hv-url">3dresources.com.my</span><span class="sel-live"><i></i>Live</span></span><span class="hv-shot"><img src="assets/projects/3dresources.png" alt="" loading="eager" decoding="async"></span></figure>
-        </span>
-        <img class="hv-figure" src="assets/hero-figure.webp" alt="" width="380" height="810" decoding="async">
-        <span class="hv-chip" aria-hidden="true"><i></i><em>Live project</em><b class="hv-chip-name">Yokohama Tyre Malaysia</b></span>
-      </a>
-
-      <!-- floating "Let's talk" (appears after scrolling past the hero) -->
-      <a href="#contact" class="spin-badge" aria-label="Let's talk — go to contact">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="badgeCircle" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-          <text><textPath href="#badgeCircle">LET'S TALK · LET'S TALK · LET'S TALK ·</textPath></text>
-        </svg>
-        <svg class="badge-mark" viewBox="0 0 60 60" aria-hidden="true"><path d="M14 40 C 18 18, 34 14, 30 30 C 26 44, 40 46, 46 22"/><path d="M38 26 L46 20 L50 30"/></svg>
-      </a>
+  <!-- STATS -->
+  <section class="section section-alt" aria-label="At a glance">
+    <div class="container">
+      <ul class="stats">
+        <li class="reveal"><strong>40+</strong><span>Production websites built and maintained</span></li>
+        <li class="reveal"><strong>35%</strong><span>Faster site performance after optimisation</span></li>
+        <li class="reveal"><strong>25%</strong><span>Higher WooCommerce conversion rate</span></li>
+        <li class="reveal"><strong>0</strong><span>Downtime across website migrations</span></li>
+      </ul>
     </div>
   </section>
 
   <!-- PROCESS -->
-  <section class="process-band" id="process" aria-label="How I work">
-    <div class="hero-tray">
-      <article class="tray-card reveal">
-        <h3>Build it right</h3>
-        <p>Custom WordPress &amp; WooCommerce</p>
-        <div class="tray-widget">
-          <span class="tw-chip"><img src="assets/avatar-circle.png" alt="" width="28" height="28"> PHP · ACF · CPT</span>
-        </div>
-      </article>
-      <svg class="tray-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 30 C 14 4, 26 4, 24 20 C 22 34, 40 34, 54 12"/><path d="M44 12 L54 10 L54 22"/></svg>
-      <article class="tray-card reveal">
-        <h3>Launch it safely</h3>
-        <p>Hosting, DNS/SSL &amp; zero-drama deploys</p>
-        <div class="tray-widget">
-          <span class="tw-field"><em>Deploys</em><b>Staging → Live</b></span>
-        </div>
-      </article>
-      <svg class="tray-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 30 C 14 4, 26 4, 24 20 C 22 34, 40 34, 54 12"/><path d="M44 12 L54 10 L54 22"/></svg>
-      <article class="tray-card reveal">
-        <h3>Grow it further</h3>
-        <p>Performance &amp; technical SEO</p>
-        <div class="tray-widget">
-          <span class="tw-bubble"><em>Rankings</em><b>Page 1</b></span>
-        </div>
-      </article>
+  <section class="section" aria-label="How I work">
+    <div class="container">
+      <h2 class="headline-section reveal">Every site, end to end.</h2>
+      <div class="tiles tiles-3">
+        <article class="tile reveal"><p class="tile-eyebrow">Build it right</p><h3>Custom WordPress &amp; WooCommerce</h3><p>PHP, ACF and Custom Post Types — built to your brief, not a template.</p></article>
+        <article class="tile reveal"><p class="tile-eyebrow">Launch it safely</p><h3>Hosting, DNS/SSL &amp; calm deploys</h3><p>Staging to live with zero-downtime migrations.</p></article>
+        <article class="tile reveal"><p class="tile-eyebrow">Grow it further</p><h3>Performance &amp; technical SEO</h3><p>Faster pages, clean indexing and page-one rankings.</p></article>
+      </div>
     </div>
   </section>
-  <div class="section-connector connector-0" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M22 22C82-9 145 30 132 74C118 120 51 103 65 74C80 42 117 82 101 119L89 138"/>
-      <path class="connector-head" d="M72 117L89 138L110 119"/>
-    </svg>
-  </div>
 
   <!-- ABOUT -->
-  <section class="about-row" id="about">
-    <div class="about-media profile-portrait reveal">
-      <img src="assets/about-photo.jpg" alt="Black and white portrait of Faiq Zharfan wearing glasses" width="900" height="1200" loading="lazy">
-      <div class="portrait-heading">
-        <h3>Faiq Zharfan</h3>
-        <p><span class="portrait-dot" aria-hidden="true"></span>Kuala Lumpur, Malaysia</p>
-      </div>
-      <div class="portrait-footer">
-        <div class="portrait-identity">
-          <img src="assets/avatar-circle.png" alt="" width="40" height="40" loading="lazy">
-          <div><strong>WordPress / PHP</strong><span>6+ years · 40+ websites</span></div>
+  <section class="section section-alt" id="about">
+    <div class="container about">
+      <figure class="about-photo reveal">
+        <img src="assets/about-photo.jpg" alt="Black and white portrait of Faiq Zharfan wearing glasses" width="900" height="1200" loading="lazy">
+      </figure>
+      <div class="about-copy reveal">
+        <p class="eyebrow">About me</p>
+        <h2 class="headline-section left">From “Hello, World!” to 40+ production websites.</h2>
+        <p>I discovered my passion for coding at university, when I wrote my first “Hello, World!” program in Python. What began as curiosity grew into a lifelong enthusiasm for web development, where creativity meets problem-solving.</p>
+        <p>I enjoy working with people and turning their ideas into real websites. My focus is front-end development and WordPress customisation — responsive, secure and engaging on every screen.</p>
+        <details class="more">
+          <summary>Read my full story</summary>
+          <p>Today I'm a Senior WordPress/PHP Developer with 6+ years of experience, handling both development and technical operations — from the initial build through launch and ongoing maintenance. That covers PHP/MySQL development, custom themes and plugins, ACF, CPT and WooCommerce, plus Cloudflare, DNS/SSL, SMTP, staging-to-live deployments, migrations, security troubleshooting and third-party integrations.</p>
+          <p>For me, web development isn't just about writing code — it's about creating meaningful digital experiences that help businesses grow, backed by reliable and scalable technical foundations.</p>
+        </details>
+        <div class="cta-row left">
+          <a class="button" href="assets/Muhammad_Faiq_Zharfan_Johari_CV_2026.pdf?v=20261104" target="_blank" rel="noopener noreferrer">View full CV</a>
+          <a class="link-chevron" href="#contact">Let's talk</a>
         </div>
-        <a href="#contact" class="portrait-cta"><span aria-hidden="true">+</span> Let's talk</a>
-      </div>
-    </div>
-    <div class="panel about-panel reveal">
-      <p class="pill">About me</p>
-      <h2>From <span class="true-focus" id="helloFocus">“Hello, World!”</span> to 40+ production websites</h2>
-      <p>
-        I discovered my passion for coding during university when I wrote my first
-        “Hello, World!” program in Python — and that moment changed my career path
-        forever. What began as curiosity quickly grew into a lifelong enthusiasm for
-        web development, where creativity meets problem-solving.
-      </p>
-      <p>
-        With a naturally extroverted personality, I enjoy collaborating with people and
-        transforming their ideas into digital realities. My focus lies in front-end
-        development and WordPress customization, where I blend technical expertise with
-        design principles to build websites that are responsive, secure, and visually
-        engaging across both web and mobile platforms.
-      </p>
-      <ul class="about-traits">
-        <li><span class="at-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.3.2 4 1.7 4.7 4.3"/></svg></span><strong>People-first</strong><span>Collaborative, turns ideas into real sites</span></li>
-        <li><span class="at-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg></span><strong>Design-minded</strong><span>Responsive, secure &amp; visually engaging</span></li>
-        <li><span class="at-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span><strong>End to end</strong><span>Build, launch &amp; ongoing maintenance</span></li>
-      </ul>
-      <details class="about-more">
-        <summary><span>Read my full story</span><span class="am-ic" aria-hidden="true">+</span></summary>
-        <p>
-        Today I'm a Senior WordPress/PHP Developer with 6+ years of experience, handling
-        both development and technical operations — from the initial build through launch
-        and ongoing maintenance. That covers PHP/MySQL development, custom themes and
-        plugins, ACF, CPT and WooCommerce, plus Cloudflare, DNS/SSL, SMTP, staging-to-live
-        deployments, migrations, security troubleshooting and third-party integrations.
-      </p>
-        <p>
-        For me, web development isn't just about writing code — it's about creating
-        meaningful digital experiences that help businesses grow, backed by reliable and
-        scalable technical foundations.
-      </p>
-      </details>
-      <div class="about-actions">
-        <a href="assets/Muhammad_Faiq_Zharfan_Johari_CV_2026.pdf?v=20261104" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View full CV ↗</a>
-        <a href="#contact" class="btn btn-glass">Let's talk</a>
       </div>
     </div>
   </section>
-  <div class="section-connector connector-0" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M25 26C63 3 31 92 70 85C108 77 67 33 101 48C136 65 131 109 111 136"/>
-      <path class="connector-head" d="M91 121L111 136L128 116"/>
-    </svg>
-  </div>
-
-  <!-- STATS -->
-  <section class="stats" aria-label="At a glance">
-    <div class="stat reveal" style="--st:59,123,255"><span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18M8 21h8M12 18v3"/></svg></span><strong data-count="40+">40+</strong><span>Production websites built and maintained</span></div>
-    <div class="stat reveal" style="--st:20,190,230"><span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5a8 8 0 1 1 16 0"/><path d="M12 17.5l4-5"/></svg></span><strong data-count="35%">35%</strong><span>Faster site performance after optimisation</span></div>
-    <div class="stat reveal" style="--st:255,46,147"><span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></span><strong data-count="25%">25%</strong><span>Higher WooCommerce conversion rate</span></div>
-    <div class="stat reveal" style="--st:40,214,160"><span class="stat-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></span><strong data-count="0">0</strong><span>Downtime across website migrations</span></div>
-  </section>
-  <div class="section-connector connector-1" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M22 22C82-9 145 30 132 74C118 120 51 103 65 74C80 42 117 82 101 119L89 138"/>
-      <path class="connector-head" d="M72 117L89 138L110 119"/>
-    </svg>
-  </div>
 
   <!-- EXPERIENCE -->
-  <section class="panel tone-blue" id="experience">
-    <p class="pill reveal">Experience</p>
-    <h2 class="reveal">The journey so far</h2>
-    <p class="career-intro">From mathematics and computer science to building and operating 40+ websites. Select a milestone to explore.</p>
-    <div class="career-scroll"><div class="career-track" role="tablist" aria-label="Career timeline">
-    <button type="button" class="career-stop" id="career-tab-0" role="tab" aria-selected="false" aria-controls="career-panel-0" tabindex="-1"><span class="career-date">Sep 2016 — Nov 2020</span><span class="career-node" aria-hidden="true"></span><span class="career-company">Education</span><span class="career-role">Bachelor's Degree, Mathematics &amp; Computer Science</span></button>
-<button type="button" class="career-stop" id="career-tab-1" role="tab" aria-selected="false" aria-controls="career-panel-1" tabindex="-1"><span class="career-date">Feb 2020 — Aug 2020</span><span class="career-node" aria-hidden="true"></span><span class="career-company">Nestlé</span><span class="career-role">Junior Programmer</span></button>
-<button type="button" class="career-stop" id="career-tab-2" role="tab" aria-selected="false" aria-controls="career-panel-2" tabindex="-1"><span class="career-date">Dec 2020 — Apr 2024</span><span class="career-node" aria-hidden="true"></span><span class="career-company">Yayasan Pasir Gudang</span><span class="career-role">Assistant Chief Information Technology</span></button>
-<button type="button" class="career-stop" id="career-tab-3" role="tab" aria-selected="false" aria-controls="career-panel-3" tabindex="-1"><span class="career-date">Apr 2024 — Jan 2025</span><span class="career-node" aria-hidden="true"></span><span class="career-company">MacGad Technology</span><span class="career-role">Web Developer</span></button>
-<button type="button" class="career-stop is-active" id="career-tab-4" role="tab" aria-selected="true" aria-controls="career-panel-4" tabindex="0"><span class="career-date">Feb 2025 — Present</span><span class="career-node" aria-hidden="true"></span><span class="career-company">Sterrific</span><span class="career-role">Senior Web Developer</span></button>
-    </div></div>
-    <div class="career-panels"><div class="career-detail" role="tabpanel" id="career-panel-0" aria-labelledby="career-tab-0" tabindex="0" hidden><div><span class="career-detail-date">Sep 2016 — Nov 2020</span><h3>Bachelor's Degree, Mathematics &amp; Computer Science</h3><p class="career-org">Universiti Malaysia Sabah</p></div><p class="career-description">CGPA 3.5</p></div>
-<div class="career-detail" role="tabpanel" id="career-panel-1" aria-labelledby="career-tab-1" tabindex="0" hidden><div><span class="career-detail-date">Feb 2020 — Aug 2020</span><h3>Junior Programmer</h3><p class="career-org">Nestlé</p></div><p class="career-description">Built the first paperless e-form system for two Nestlé factories using PowerApps, Power BI and SharePoint. DMAIC White Belt certified.</p></div>
-<div class="career-detail" role="tabpanel" id="career-panel-2" aria-labelledby="career-tab-2" tabindex="0" hidden><div><span class="career-detail-date">Dec 2020 — Apr 2024</span><h3>Assistant Chief Information Technology</h3><p class="career-org">Yayasan Pasir Gudang</p></div><p class="career-description">Developed and maintained the organisation's custom WordPress platform, and increased social media engagement by 50% through digital campaigns.</p></div>
-<div class="career-detail" role="tabpanel" id="career-panel-3" aria-labelledby="career-tab-3" tabindex="0" hidden><div><span class="career-detail-date">Apr 2024 — Jan 2025</span><h3>Web Developer</h3><p class="career-org">MacGad Technology Sdn Bhd</p></div><p class="career-description">Improved WordPress site performance by 30%. Delivered production websites for Revor Mattress, MUVATA Auto Parts and Hyperack.</p></div>
-<div class="career-detail" role="tabpanel" id="career-panel-4" aria-labelledby="career-tab-4" tabindex="0"><div><span class="career-detail-date">Feb 2025 — Present</span><h3>Senior Web Developer</h3><p class="career-org">Sterrific</p></div><p class="career-description">Led production deployments, migrations and Cloudflare DNS/SSL setup with zero migration downtime and 35% faster sites. Built and maintained 40+ WordPress sites, and delivered a 40+ website revamp programme within four months.</p></div></div>
+  <section class="section" id="experience">
+    <div class="container narrow">
+      <p class="eyebrow center reveal">Experience</p>
+      <h2 class="headline-section reveal">The journey so far.</h2>
+      <ol class="timeline">
+        <li class="reveal"><time>Feb 2025 — Present</time><div><h3>Senior Web Developer</h3><p class="org">Sterrific</p><p>Led production deployments, migrations and Cloudflare DNS/SSL setup with zero migration downtime and 35% faster sites. Built and maintained 40+ WordPress sites, and delivered a 40+ website revamp programme within four months.</p></div></li>
+        <li class="reveal"><time>Apr 2024 — Jan 2025</time><div><h3>Web Developer</h3><p class="org">MacGad Technology Sdn Bhd</p><p>Improved WordPress site performance by 30%. Delivered production websites for Revor Mattress, MUVATA Auto Parts and Hyperack.</p></div></li>
+        <li class="reveal"><time>Dec 2020 — Apr 2024</time><div><h3>Assistant Chief Information Technology</h3><p class="org">Yayasan Pasir Gudang</p><p>Developed and maintained the organisation's custom WordPress platform, and increased social media engagement by 50% through digital campaigns.</p></div></li>
+        <li class="reveal"><time>Feb 2020 — Aug 2020</time><div><h3>Junior Programmer</h3><p class="org">Nestlé</p><p>Built the first paperless e-form system for two Nestlé factories using PowerApps, Power BI and SharePoint. DMAIC White Belt certified.</p></div></li>
+        <li class="reveal"><time>Sep 2016 — Nov 2020</time><div><h3>Bachelor's Degree, Mathematics &amp; Computer Science</h3><p class="org">Universiti Malaysia Sabah</p><p>CGPA 3.5</p></div></li>
+      </ol>
+    </div>
   </section>
-  <div class="section-connector connector-1" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M25 26C63 3 31 92 70 85C108 77 67 33 101 48C136 65 131 109 111 136"/>
-      <path class="connector-head" d="M91 121L111 136L128 116"/>
-    </svg>
-  </div>
 
   <!-- CLIENTS -->
-  <section class="panel clients-band" id="clients">
-    <p class="pill reveal">Clients</p>
-    <h2 class="reveal">Brands I've built &amp; cared for</h2>
-    <div class="logo-marquee reveal">
-      <div class="logo-track">
-        <ul class="logo-list" aria-label="Client logos">
-          <li class="logo-item" data-tone="light"><img src="assets/logos/yokohama.png" alt="Yokohama Tyre Malaysia" width="183" height="31" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="light"><img src="assets/logos/uosm.png" alt="University of Southampton Malaysia" width="129" height="43" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/hyperack.png" alt="Hyperack" width="185" height="30" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="light"><img src="assets/logos/3dres.png" alt="3D Resources" width="168" height="33" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/presto.png" alt="Presto Universal" width="129" height="43" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ypg.png" alt="Yayasan Pasir Gudang" width="140" height="40" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="light"><img src="assets/logos/dllc.png" alt="DL Law Corporation" width="117" height="48" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ua.png" alt="UA Aerospace" width="128" height="44" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/autozone.png" alt="Easyparts Autozone" width="138" height="40" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/efin.png" alt="E-Finance Capital" width="53" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ios.png" alt="iOS Credit" width="130" height="43" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/endona.png" alt="Endona" width="97" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/jcs.png" alt="JCS Design" width="60" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ikan.png" alt="IKAN Glampsite" width="99" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/bestloan.png" alt="BestLoan KL Selangor" width="66" height="52" loading="lazy" decoding="async"></li>
-        </ul>
-        <ul class="logo-list" aria-hidden="true">
-          <li class="logo-item" data-tone="light"><img src="assets/logos/yokohama.png" alt="" data-alt="Yokohama Tyre Malaysia" width="183" height="31" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="light"><img src="assets/logos/uosm.png" alt="" data-alt="University of Southampton Malaysia" width="129" height="43" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/hyperack.png" alt="" data-alt="Hyperack" width="185" height="30" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="light"><img src="assets/logos/3dres.png" alt="" data-alt="3D Resources" width="168" height="33" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/presto.png" alt="" data-alt="Presto Universal" width="129" height="43" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ypg.png" alt="" data-alt="Yayasan Pasir Gudang" width="140" height="40" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="light"><img src="assets/logos/dllc.png" alt="" data-alt="DL Law Corporation" width="117" height="48" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ua.png" alt="" data-alt="UA Aerospace" width="128" height="44" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/autozone.png" alt="" data-alt="Easyparts Autozone" width="138" height="40" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/efin.png" alt="" data-alt="E-Finance Capital" width="53" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ios.png" alt="" data-alt="iOS Credit" width="130" height="43" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/endona.png" alt="" data-alt="Endona" width="97" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/jcs.png" alt="" data-alt="JCS Design" width="60" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/ikan.png" alt="" data-alt="IKAN Glampsite" width="99" height="52" loading="lazy" decoding="async"></li>
-          <li class="logo-item" data-tone="dark"><img src="assets/logos/bestloan.png" alt="" data-alt="BestLoan KL Selangor" width="66" height="52" loading="lazy" decoding="async"></li>
-        </ul>
+  <section class="section section-alt" id="clients">
+    <div class="container">
+      <h2 class="headline-section reveal">Brands I've built &amp; cared for.</h2>
+      <ul class="logos reveal">
+        <li><img src="assets/logos/yokohama.png" alt="Yokohama Tyre Malaysia" loading="lazy"></li>
+        <li><img src="assets/logos/uosm.png" alt="University of Southampton Malaysia" loading="lazy"></li>
+        <li><img src="assets/logos/hyperack.png" alt="Hyperack" loading="lazy"></li>
+        <li><img src="assets/logos/3dres.png" alt="3D Resources" loading="lazy"></li>
+        <li><img src="assets/logos/presto.png" alt="Presto Universal" loading="lazy"></li>
+        <li><img src="assets/logos/ypg.png" alt="Yayasan Pasir Gudang" loading="lazy"></li>
+        <li><img src="assets/logos/dllc.png" alt="DL Law Corporation" loading="lazy"></li>
+        <li><img src="assets/logos/ua.png" alt="UA Aerospace" loading="lazy"></li>
+        <li><img src="assets/logos/autozone.png" alt="Easyparts Autozone" loading="lazy"></li>
+        <li><img src="assets/logos/efin.png" alt="E-Finance Capital" loading="lazy"></li>
+        <li><img src="assets/logos/ios.png" alt="iOS Credit" loading="lazy"></li>
+        <li><img src="assets/logos/endona.png" alt="Endona" loading="lazy"></li>
+        <li><img src="assets/logos/jcs.png" alt="JCS Design" loading="lazy"></li>
+        <li><img src="assets/logos/ikan.png" alt="IKAN Glampsite" loading="lazy"></li>
+        <li class="logo-color"><img src="assets/logos/bestloan.png" alt="BestLoan KL Selangor" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="section" id="work">
+    <div class="container">
+      <p class="eyebrow center reveal">Selected work</p>
+      <h2 class="headline-section reveal">Websites I've built, rebuilt &amp; migrated.</h2>
+      <p class="section-lead reveal">From company revamps to full WordPress rebuilds — design, development, hosting and migration handled end to end.</p>
+
+      <article class="feature reveal">
+        <div class="feature-copy">
+          <p class="tile-eyebrow">WooCommerce · Technical SEO</p>
+          <h3>Yokohama Tyre Malaysia</h3>
+          <p>A smarter tyre finder, with 139 indexable filter pages and 113 dealer pages. Every filter choice — vehicle type, brand, model, rim or tyre size — becomes its own indexable page with clean URLs, unique content, FAQs and self-referencing canonicals.</p>
+          <ul class="checks">
+            <li>139 filter-based landing pages with their own content &amp; FAQs</li>
+            <li>113 dealer &amp; store pages from one custom template</li>
+            <li>Staging-to-live migration &amp; product attribute mapping</li>
+            <li>New pages ranking on Google page 1 within days of indexing</li>
+          </ul>
+          <a class="link-chevron" href="https://yokohamatyre.com.my/products/" target="_blank" rel="noopener noreferrer">Visit site</a>
+        </div>
+        <figure class="feature-media"><img src="assets/projects/yokohama.jpg" alt="Yokohama Tyre Malaysia tyre finder and product filters" loading="lazy"></figure>
+      </article>
+
+      <div class="tiles tiles-2">
+        <article class="tile tile-media reveal">
+          <p class="tile-eyebrow">Website revamp</p>
+          <h3>Sterrific</h3>
+          <p>A company website rebuilt for a cleaner, responsive experience and better performance.</p>
+          <a class="link-chevron" href="https://www.sterrific.com.my/" target="_blank" rel="noopener noreferrer">Visit site</a>
+          <figure><img src="assets/projects/sterrific.png" alt="Sterrific homepage" loading="lazy"></figure>
+        </article>
+        <article class="tile tile-media reveal">
+          <p class="tile-eyebrow">WordPress migration</p>
+          <h3>3D Resources</h3>
+          <p>From static HTML to WordPress, with hosting, DNS and content migration handled end to end.</p>
+          <a class="link-chevron" href="https://www.3dresources.com.my/" target="_blank" rel="noopener noreferrer">Visit site</a>
+          <figure><img src="assets/projects/3dresources.png" alt="3D Resources homepage" loading="lazy"></figure>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="panel" id="work">
-    <p class="pill reveal">Selected work</p>
-    <h2 class="reveal">Websites I've built, rebuilt &amp; migrated</h2>
-    <p class="lead reveal">From company revamps to full WordPress rebuilds — design, development, hosting and migration handled end to end.</p>
-    <div class="selected-grid">
-      <article class="selected-project sel--yokohama reveal">
-        <a class="selected-media" href="https://yokohamatyre.com.my/products/" target="_blank" rel="noopener noreferrer" aria-label="Visit Yokohama Tyre Malaysia">
-          <span class="sel-bar" aria-hidden="true"><span class="sel-dots"><i></i><i></i><i></i></span><span class="sel-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>yokohamatyre.com.my</span><span class="sel-live"><i></i>Live</span></span>
-          <div class="selected-photo"><img src="assets/projects/yokohama.jpg" alt="Yokohama Tyre Malaysia tyre finder and product filters" loading="lazy"></div>
-          <span class="selected-tags"><span>WooCommerce</span><span>Technical SEO</span></span>
-          <span class="selected-arrow" aria-hidden="true">↗</span>
-        </a>
-        <div class="selected-caption"><h3><a href="https://yokohamatyre.com.my/products/" target="_blank" rel="noopener noreferrer">Yokohama Tyre Malaysia</a></h3><p>A smarter tyre finder, with 139 indexable filter pages and 113 dealer pages.</p></div>
-        <details class="selected-details"><summary>Explore project details <span aria-hidden="true">+</span></summary><div><p>An SEO-driven tyre finder for Yokohama's WooCommerce site. Every filter choice — vehicle type, car brand, car model, rim size or tyre size — becomes its own indexable page with a clean URL, unique on-page content, FAQs, title and meta tags, and self-referencing canonicals. All inside a sticky, mobile-responsive finder that stays on brand.</p><ul class="wide-points">
-            <li><strong>139</strong> filter-based landing pages with their own content &amp; FAQs</li>
-            <li><strong>113</strong> dealer &amp; store pages built from one custom template</li>
-            <li>Staging-to-live migration, meta tag optimisation &amp; product attribute mapping</li>
-            <li>New pages ranking on <strong>Google page 1</strong> within days of indexing</li>
-          </ul></div></details>
-      </article>
-      <article class="selected-project sel--sterrific reveal">
-        <a class="selected-media" href="https://www.sterrific.com.my/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sterrific">
-          <span class="sel-bar" aria-hidden="true"><span class="sel-dots"><i></i><i></i><i></i></span><span class="sel-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>sterrific.com.my</span><span class="sel-live"><i></i>Live</span></span>
-          <div class="selected-photo"><img src="assets/projects/sterrific.png" alt="Sterrific homepage" loading="lazy"></div>
-          <span class="selected-tags"><span>Website</span><span>Revamp</span></span>
-          <span class="selected-arrow" aria-hidden="true">↗</span>
-        </a>
-        <div class="selected-caption"><h3><a href="https://www.sterrific.com.my/" target="_blank" rel="noopener noreferrer">Sterrific</a></h3><p>A company website rebuilt for a cleaner, responsive experience and improved performance.</p></div>
-      </article>
-      <article class="selected-project sel--3dres reveal">
-        <a class="selected-media" href="https://www.3dresources.com.my/" target="_blank" rel="noopener noreferrer" aria-label="Visit 3D Resources">
-          <span class="sel-bar" aria-hidden="true"><span class="sel-dots"><i></i><i></i><i></i></span><span class="sel-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>3dresources.com.my</span><span class="sel-live"><i></i>Live</span></span>
-          <div class="selected-photo"><img src="assets/projects/3dresources.png" alt="3D Resources homepage" loading="lazy"></div>
-          <span class="selected-tags"><span>WordPress</span><span>Migration</span></span>
-          <span class="selected-arrow" aria-hidden="true">↗</span>
-        </a>
-        <div class="selected-caption"><h3><a href="https://www.3dresources.com.my/" target="_blank" rel="noopener noreferrer">3D Resources</a></h3><p>From static HTML to WordPress, with hosting, DNS and content migration handled end to end.</p></div>
-      </article>
-    </div>
-  </section>
-  <div class="section-connector connector-1" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M25 26C63 3 31 92 70 85C108 77 67 33 101 48C136 65 131 109 111 136"/>
-      <path class="connector-head" d="M91 121L111 136L128 116"/>
-    </svg>
-  </div>
-
-  <!-- MORE-WORK -->
-  <section class="panel" id="more-work">
-    <div class="panel-head">
-      <div>
-        <p class="pill reveal">More projects</p>
-        <h2 class="reveal">Client websites &amp; landing pages</h2>
+  <!-- MORE WORK -->
+  <section class="section section-alt" id="more-work">
+    <div class="container">
+      <p class="eyebrow center reveal">More projects</p>
+      <h2 class="headline-section reveal">Client websites &amp; landing pages.</h2>
+      <div class="cards">
+        <article class="card reveal"><figure><img src="assets/clients/mokpixel.jpg" alt="MokPixel homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Branding website · Sept 2024</p><h3>MokPixel</h3><p>Branding website built to introduce and sell MokPixel's design &amp; apparel line.</p><a class="link-chevron" href="https://mokinho.github.io/mokpixel/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/ios-credit.jpg" alt="iOS Credit homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Website · Sept 2024</p><h3>iOS Credit</h3><p>Full website for a licensed money lender, covering services, eligibility and application flow.</p><a class="link-chevron" href="https://www.my-ios.com.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/ypg.jpg" alt="Yayasan Pasir Gudang homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">NGO website · Sept 2024</p><h3>Yayasan Pasir Gudang</h3><p>Website for the foundation, built while serving as their Web Developer &amp; Assistant Chief IT.</p><a class="link-chevron" href="https://yayasanpasirgudang.org.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/autozone.jpg" alt="Easyparts Autozone homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Auto parts website · Aug 2024</p><h3>Easyparts Autozone</h3><p>Website for an auto parts retailer, showcasing vehicles, parts catalogue and services.</p><a class="link-chevron" href="https://www.autozone.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/bestloan.jpg" alt="BestLoanKLSelangor homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Landing page · Aug 2024</p><h3>BestLoanKLSelangor</h3><p>Landing page for a licensed money lender serving the KL &amp; Selangor area.</p><a class="link-chevron" href="https://bestloanklselangor.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/jcs-design.jpg" alt="JCS Design homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Architect website · Aug 2024</p><h3>JCS Design</h3><p>Minimal, image-led website for an architecture firm — built to let the work speak first.</p><a class="link-chevron" href="https://jcsdesign.com.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/hyperack.jpg" alt="Hyperack homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Website + shop · Aug 2024</p><h3>Hyperack</h3><p>Full website and online shop for an industrial racking &amp; storage systems company.</p><a class="link-chevron" href="https://hyperack.com.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/macgad.jpg" alt="MacGad Technology homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Website + SEO · Aug 2024</p><h3>MacGad Technology</h3><p>Company website built alongside Google Ads &amp; SEO work while at MacGad Technology.</p><a class="link-chevron" href="https://www.macgad.com/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/efin.jpg" alt="E-Finance Capital homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Web development &amp; design</p><h3>E-Finance Capital</h3><p>Website for a licensed money lender offering personal, business and collateral-based financing.</p><a class="link-chevron" href="https://efin.com.my" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/property-launch.jpg" alt="Property launch website homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Development, design &amp; hosting</p><h3>Property Launch Websites</h3><p>Official sale websites for three residential launches — built and hosted end to end.</p><p class="link-list"><a class="link-chevron" href="https://tengahgardenavenue-officialsale.com/" target="_blank" rel="noopener noreferrer">Tengah Garden Avenue</a><a class="link-chevron" href="https://thelakegardenresidences-officialsale.com/" target="_blank" rel="noopener noreferrer">The Lake Garden Residences</a><a class="link-chevron" href="https://rivermodernofficialsale.com/" target="_blank" rel="noopener noreferrer">River Modern</a></p></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/endona.jpg" alt="Endona homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Revamp, design, migration &amp; hosting</p><h3>Endona</h3><p>Revamp and migration for an agri-tech company advancing sustainable farming, processing and training.</p><a class="link-chevron" href="https://endona.com.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/presto.jpg" alt="Presto Universal homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Revamp, migration &amp; hosting</p><h3>Presto Universal</h3><p>Revamp and migration for a luxury interior fit-out and façade specialist working across Asia-Pacific.</p><a class="link-chevron" href="https://prestouniversal.com/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/ua-aerospace.jpg" alt="UA Aerospace homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Revamp, design &amp; hosting</p><h3>UA Aerospace</h3><p>Revamp for an aerospace consultancy handling aircraft sales, leasing and maintenance.</p><a class="link-chevron" href="https://uaaerospace.com/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/dllc.jpg" alt="DLLC Legal homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Hosting, revamp, design &amp; development</p><h3>DLLC Legal</h3><p>Full hosting, revamp, design and development for a Singapore law corporation.</p><a class="link-chevron" href="https://dllclegal.com/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/ikan-glamp.jpg" alt="IKAN Glamp homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Maintenance, troubleshooting &amp; SEO</p><h3>IKAN Glamp</h3><p>Ongoing maintenance, troubleshooting and SEO for a glamping resort in Janda Baik.</p><a class="link-chevron" href="https://ikanglamp.co/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/uosm-intake.jpg" alt="UoSM intake landing page" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Web development &amp; design</p><h3>UoSM Intake Landing Page</h3><p>Landing page for University of Southampton Malaysia's intake enrolment campaign.</p><a class="link-chevron" href="https://intake26.southamptonmalaysia.edu.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/uosm.jpg" alt="UoSM Malaysia homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Programme page redesign · Drupal</p><h3>UoSM Official Website</h3><p>Redesigned code and templates for the university's programme pages, built on Drupal.</p><a class="link-chevron" href="https://www.southamptonmalaysia.edu.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card reveal"><figure><img src="assets/clients/yokohama-home.jpg" alt="Yokohama Tyre Malaysia homepage" loading="lazy"></figure><div class="card-body"><p class="tile-eyebrow">Tyre finder, SEO pages &amp; migration</p><h3>Yokohama Tyre Malaysia</h3><p>SEO-driven tyre finder with 139 indexable filter pages and 113 dealer pages, plus the staging-to-live migration.</p><a class="link-chevron" href="https://yokohamatyre.com.my/" target="_blank" rel="noopener noreferrer">Visit site</a></div></article>
+        <article class="card card-text reveal"><div class="card-body"><p class="tile-eyebrow">Landing page · Sept 2024</p><h3>Dr. Finance</h3><p>Landing page for a licensed money lender, built for clarity and lead conversion.</p></div></article>
+        <article class="card card-text reveal"><div class="card-body"><p class="tile-eyebrow">Mattress website · Aug 2024</p><h3>Revor Malaysia</h3><p>E-commerce style website for a mattress brand, designed around comfort and calm.</p></div></article>
       </div>
-      <a href="#contact" class="btn btn-soft reveal">Start a project</a>
-    </div>
-    <div class="project-grid">
-        <!-- 03 -->
-        <article class="project-card reveal" style="--acc:#c8ff3d">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">mokinho.github.io/mokpixel</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/mokpixel.jpg" alt="MokPixel homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Branding Website · Sept 2024</p>
-            <h3>MokPixel</h3>
-            <p class="project-desc">Branding website built to introduce and sell MokPixel's design &amp; apparel line.</p>
-            <a href="https://mokinho.github.io/mokpixel/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 04 -->
-        <article class="project-card reveal" style="--acc:#e8c766">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">Dr. Finance</span></div>
-            <div class="mockup-photo mockup-photo--empty" style="--mock-a:#0b2340; --mock-b:#1c4f82;"><span class="mockup-empty-name">Dr. Finance</span><span class="mockup-empty-note">Preview coming soon</span></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Landing Page · Sept 2024</p>
-            <h3>Dr. Finance</h3>
-            <p class="project-desc">Landing page for a licensed money lender, built for clarity and lead conversion.</p>
-          </div>
-        </article>
-
-        <!-- 05 -->
-        <article class="project-card reveal" style="--acc:#8cc63f">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">my-ios.com.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/ios-credit.jpg" alt="iOS Credit homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Website · Sept 2024</p>
-            <h3>iOS Credit</h3>
-            <p class="project-desc">Full website for a licensed money lender, covering services, eligibility and application flow.</p>
-            <a href="https://www.my-ios.com.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 06 -->
-        <article class="project-card reveal" style="--acc:#f7a823">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">yayasanpasirgudang.org.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/ypg.jpg" alt="Yayasan Pasir Gudang homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">NGO Website · Sept 2024</p>
-            <h3>Yayasan Pasir Gudang</h3>
-            <p class="project-desc">Website for the foundation, built while serving as their Web Developer &amp; Assistant Chief IT.</p>
-            <a href="https://yayasanpasirgudang.org.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 07 -->
-        <article class="project-card reveal" style="--acc:#6cc04a">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">autozone.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/autozone.jpg" alt="Easyparts Autozone homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Auto Parts Website · Aug 2024</p>
-            <h3>Easyparts Autozone</h3>
-            <p class="project-desc">Website for an auto parts retailer, showcasing vehicles, parts catalogue and services.</p>
-            <a href="https://www.autozone.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 08 -->
-        <article class="project-card reveal" style="--acc:#c6f432">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">bestloanklselangor.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/bestloan.jpg" alt="BestLoanKLSelangor homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Landing Page · Aug 2024</p>
-            <h3>BestLoanKLSelangor</h3>
-            <p class="project-desc">Landing page for a licensed money lender serving the KL &amp; Selangor area.</p>
-            <a href="https://bestloanklselangor.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 09 -->
-        <article class="project-card reveal" style="--acc:#c19a5b">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">jcsdesign.com.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/jcs-design.jpg" alt="JCS Design homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Architect Website · Aug 2024</p>
-            <h3>JCS Design</h3>
-            <p class="project-desc">Minimal, image-led website for an architecture firm — built to let the work speak first.</p>
-            <a href="https://jcsdesign.com.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 10 -->
-        <article class="project-card reveal" style="--acc:#9d8cff">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">Revor Malaysia</span></div>
-            <div class="mockup-photo mockup-photo--empty" style="--mock-a:#241b3a; --mock-b:#4a3d7a;"><span class="mockup-empty-name">Revor Malaysia</span><span class="mockup-empty-note">Preview coming soon</span></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Mattress Website · Aug 2024</p>
-            <h3>Revor Malaysia</h3>
-            <p class="project-desc">E-commerce style website for a mattress brand, designed around comfort and calm.</p>
-          </div>
-        </article>
-
-        <!-- 11 -->
-        <article class="project-card reveal" style="--acc:#f5b400">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">hyperack.com.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/hyperack.jpg" alt="Hyperack homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Website + Shop · Aug 2024</p>
-            <h3>Hyperack</h3>
-            <p class="project-desc">Full website and online shop for an industrial racking &amp; storage systems company.</p>
-            <a href="https://hyperack.com.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 12 -->
-        <article class="project-card reveal" style="--acc:#4d8cff">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">macgad.com</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/macgad.jpg" alt="MacGad Technology homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Website + SEO · Aug 2024</p>
-            <h3>MacGad Technology</h3>
-            <p class="project-desc">Company website built alongside Google Ads &amp; SEO work while at MacGad Technology.</p>
-            <a href="https://www.macgad.com/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 13 -->
-        <article class="project-card reveal" style="--acc:#d4af37">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">efin.com.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/efin.jpg" alt="E-Finance Capital homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Development &amp; Design</p>
-            <h3>E-Finance Capital</h3>
-            <p class="project-desc">Website for a licensed money lender offering personal, business and collateral-based financing — built for trust and clarity.</p>
-            <a href="https://efin.com.my" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 14 -->
-        <article class="project-card reveal" style="--acc:#d2ad62">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">tengahgardenavenue-officialsale.com</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/property-launch.jpg" alt="Property Launches homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Development, Design &amp; Hosting</p>
-            <h3>Property Launch Websites</h3>
-            <p class="project-desc">Official sale websites for three residential launches — built and hosted end-to-end.</p>
-            <div class="project-links">
-              <a href="https://tengahgardenavenue-officialsale.com/" target="_blank" rel="noopener noreferrer" class="project-link">Tengah Garden Avenue <span class="arrow">→</span></a>
-              <a href="https://thelakegardenresidences-officialsale.com/" target="_blank" rel="noopener noreferrer" class="project-link">The Lake Garden Residences <span class="arrow">→</span></a>
-              <a href="https://rivermodernofficialsale.com/" target="_blank" rel="noopener noreferrer" class="project-link">River Modern <span class="arrow">→</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 15 -->
-        <article class="project-card reveal" style="--acc:#4caf50">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">endona.com.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/endona.jpg" alt="Endona homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Revamp, Design, Migration &amp; Hosting</p>
-            <h3>Endona</h3>
-            <p class="project-desc">Revamp and migration for an agri-tech company advancing sustainable farming, processing and training.</p>
-            <a href="https://endona.com.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 16 -->
-        <article class="project-card reveal" style="--acc:#c0a06a">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">prestouniversal.com</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/presto.jpg" alt="Presto Universal homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Revamp, Migration &amp; Hosting</p>
-            <h3>Presto Universal</h3>
-            <p class="project-desc">Revamp and migration for a luxury interior fit-out and façade specialist working across Asia-Pacific.</p>
-            <a href="https://prestouniversal.com/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 17 -->
-        <article class="project-card reveal" style="--acc:#ff3b30">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">uaaerospace.com</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/ua-aerospace.jpg" alt="UA Aerospace homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Revamp, Design &amp; Hosting</p>
-            <h3>UA Aerospace</h3>
-            <p class="project-desc">Revamp for an aerospace consultancy handling aircraft sales, leasing and maintenance.</p>
-            <a href="https://uaaerospace.com/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 18 -->
-        <article class="project-card reveal" style="--acc:#ff4a4a">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">dllclegal.com</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/dllc.jpg" alt="DLLC Legal homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Hosting, Revamp, Design &amp; Development</p>
-            <h3>DLLC Legal</h3>
-            <p class="project-desc">Full hosting, revamp, design and development for a Singapore law corporation.</p>
-            <a href="https://dllclegal.com/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 19 -->
-        <article class="project-card reveal" style="--acc:#7fa886">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">ikanglamp.co</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/ikan-glamp.jpg" alt="IKAN Glamp homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Maintenance, Troubleshooting &amp; SEO</p>
-            <h3>IKAN Glamp</h3>
-            <p class="project-desc">Ongoing maintenance, troubleshooting and SEO for a glamping resort in Janda Baik.</p>
-            <a href="https://ikanglamp.co/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 20 -->
-        <article class="project-card reveal" style="--acc:#3aa0ff">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">intake26.southamptonmalaysia.edu.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/uosm-intake.jpg" alt="UoSM Intake homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Web Development &amp; Design</p>
-            <h3>UoSM Intake Landing Page</h3>
-            <p class="project-desc">Landing page built for University of Southampton Malaysia's intake enrollment campaign.</p>
-            <a href="https://intake26.southamptonmalaysia.edu.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 21 -->
-        <article class="project-card reveal" style="--acc:#2fbf9a">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">southamptonmalaysia.edu.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/uosm.jpg" alt="UoSM Malaysia homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Programme Page Redesign · Drupal</p>
-            <h3>UoSM Official Website</h3>
-            <p class="project-desc">Redesigned code and templates for the university's programme pages, built on Drupal.</p>
-            <a href="https://www.southamptonmalaysia.edu.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
-
-        <!-- 22 -->
-        <article class="project-card reveal" style="--acc:#ff3b3b">
-          <div class="mockup mockup--shot">
-            <div class="mockup-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mockup-title">yokohamatyre.com.my</span><span class="sel-live"><i></i>Live</span></div>
-            <div class="mockup-photo"><img src="assets/clients/yokohama-home.jpg" alt="Yokohama Tyre Malaysia homepage" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="project-body">
-            <p class="project-tag">Tyre Finder, SEO Pages &amp; Migration</p>
-            <h3>Yokohama Tyre Malaysia</h3>
-            <p class="project-desc">SEO-driven tyre finder with 139 indexable filter pages and 113 dealer pages, plus the staging-to-live migration for the WooCommerce site.</p>
-            <a href="https://yokohamatyre.com.my/" target="_blank" rel="noopener noreferrer" class="project-link">Visit site <span class="arrow">→</span></a>
-          </div>
-        </article>
     </div>
   </section>
-  <div class="section-connector connector-0" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M22 22C82-9 145 30 132 74C118 120 51 103 65 74C80 42 117 82 101 119L89 138"/>
-      <path class="connector-head" d="M72 117L89 138L110 119"/>
-    </svg>
-  </div>
 
   <!-- PLAYGROUND -->
-  <section class="panel tone-blue" id="playground">
-    <p class="pill reveal">Personal projects</p>
-    <h2 class="reveal">Portfolios you can play</h2>
-    <p class="lead reveal">Side projects where I push past WordPress — two interactive versions of this portfolio, built from scratch with plain JavaScript and deployed on GitHub Pages.</p>
-    <div class="play-grid">
-      <article class="play-card play-card--drive reveal">
-        <div class="play-tilt">
-          <a class="play-media" href="https://mokinho.github.io/faiqzharfan/" target="_blank" rel="noopener noreferrer" aria-label="Play Drive-Thru Portfolio">
-            <img src="assets/projects/drive-thru-portfolio.jpg" alt="3D toy car driving past Kedai Kopi and Rumah Faiq under a giant Drive Thru title" width="960" height="600" loading="lazy">
-            <span class="play-badge"><span class="play-badge-dot" aria-hidden="true">▶</span>Play in browser</span>
-          </a>
-          <div class="play-body">
-            <p class="project-tag">3D Web Game · 2026</p>
-            <h3>Drive-Thru Portfolio</h3>
-            <p>Drive a toy car around a small Malaysian-flavoured city block to explore my story, skills, work and contact details. Visit Rumah Faiq for my background, Bengkel Kemahiran for skills, cruise Jalan Faiq past 21 project billboards, and stop at Kedai Kopi to get in touch.</p>
-            <ul class="chips">
-              <li>Three.js</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>Keyboard &amp; touch controls</li>
-            </ul>
-            <div class="play-actions">
-              <a href="https://mokinho.github.io/faiqzharfan/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Start driving <span class="btn-arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="play-card play-card--quest reveal">
-        <div class="play-tilt">
-          <a class="play-media" href="https://mokinho.github.io/2D-Super-Mario-Portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Play Portfolio Quest">
-            <img src="assets/projects/portfolio-quest.jpg" alt="3D toy developer figure standing on a code block under a giant Level Up title" width="960" height="600" loading="lazy">
-            <span class="play-badge"><span class="play-badge-dot" aria-hidden="true">▶</span>Play in browser</span>
-          </a>
-          <div class="play-body">
-            <p class="project-tag">2D Platformer · Pixel Art</p>
-            <h3>Portfolio Quest</h3>
-            <p>Run, jump and explore four worlds themed around my resume — About, Skills, Work and Contact. Hit blocks to read about me, jump into pipes to open project cards, stomp bugs and collect coins. Every sprite is original pixel art generated in code, with 8-bit sound effects and a Classic Resume view.</p>
-            <ul class="chips">
-              <li>Phaser 3</li><li>JavaScript</li><li>Procedural pixel art</li><li>Web Audio</li>
-            </ul>
-            <div class="play-actions">
-              <a href="https://mokinho.github.io/2D-Super-Mario-Portfolio/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Start quest <span class="btn-arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
-      </article>
+  <section class="section" id="playground">
+    <div class="container">
+      <p class="eyebrow center reveal">Personal projects</p>
+      <h2 class="headline-section reveal">Portfolios you can play.</h2>
+      <p class="section-lead reveal">Two interactive versions of this portfolio, built from scratch with plain JavaScript and deployed on GitHub Pages.</p>
+      <div class="tiles tiles-2">
+        <article class="tile tile-play reveal">
+          <figure><img src="assets/projects/drive-thru-portfolio.jpg" alt="3D toy car driving past Kedai Kopi and Rumah Faiq" loading="lazy"></figure>
+          <p class="tile-eyebrow">3D web game · 2026</p>
+          <h3>Drive-Thru Portfolio</h3>
+          <p>Drive a toy car around a small Malaysian-flavoured city block to explore my story, skills, work and contact details.</p>
+          <p class="tags">Three.js · JavaScript · Keyboard &amp; touch</p>
+          <a class="button" href="https://mokinho.github.io/faiqzharfan/" target="_blank" rel="noopener noreferrer">Start driving</a>
+        </article>
+        <article class="tile tile-play reveal">
+          <figure><img src="assets/projects/portfolio-quest.jpg" alt="Toy developer figure on a code block under a Level Up title" loading="lazy"></figure>
+          <p class="tile-eyebrow">2D platformer · Pixel art</p>
+          <h3>Portfolio Quest</h3>
+          <p>Run, jump and explore four worlds themed around my resume. Hit blocks to read about me and jump into pipes to open project cards.</p>
+          <p class="tags">Phaser 3 · JavaScript · Web Audio</p>
+          <a class="button" href="https://mokinho.github.io/2D-Super-Mario-Portfolio/" target="_blank" rel="noopener noreferrer">Start quest</a>
+        </article>
+      </div>
     </div>
   </section>
-  <div class="section-connector connector-2" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M22 22C82-9 145 30 132 74C118 120 51 103 65 74C80 42 117 82 101 119L89 138"/>
-      <path class="connector-head" d="M72 117L89 138L110 119"/>
-    </svg>
-  </div>
 
   <!-- SKILLS -->
-  <section class="panel tone-blue" id="skills">
-    <p class="pill reveal">Skills &amp; expertise</p>
-    <h2 class="reveal">What I bring to your project</h2>
-    <div class="service-grid">
-      <div class="service-card reveal">
-        <div class="skill-top">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" pathLength="1"/><path d="M4.5 5.5v6c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9v-6" pathLength="1"/><path d="M4.5 11.5v6c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9v-6" pathLength="1"/></svg></span>
-          <span class="num">01</span>
-        </div>
-        <h3>WordPress &amp; Backend</h3>
-        <ul>
-          <li>PHP &amp; MySQL</li>
-          <li>Custom themes &amp; plugins</li>
-          <li>ACF, Custom Post Types (CPT) &amp; WooCommerce</li>
-          <li>Drupal &amp; Shopify (intermediate)</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <div class="skill-top">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5" pathLength="1"/><path d="M3 8.8h18" pathLength="1"/><path d="M10 12.5 7.8 14.7 10 16.9M14 12.5l2.2 2.2-2.2 2.2" pathLength="1"/></svg></span>
-          <span class="num">02</span>
-        </div>
-        <h3>Front End &amp; Builders</h3>
-        <ul>
-          <li>HTML5, CSS3/Sass, JavaScript</li>
-          <li>Three.js</li>
-          <li>Figma designs to responsive, cross-browser builds</li>
-          <li>Elementor &amp; WPBakery</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <div class="skill-top">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 18.5a4.4 4.4 0 0 1-.6-8.8 5.9 5.9 0 0 1 11.3-1.1 4.1 4.1 0 0 1-.4 9.9H7.2z" pathLength="1"/><path d="M12 15.5v-5.2M9.6 12.6 12 10.2l2.4 2.4" pathLength="1"/></svg></span>
-          <span class="num">03</span>
-        </div>
-        <h3>Web Operations</h3>
-        <ul>
-          <li>Cloudways, cPanel, Plesk &amp; LAMP</li>
-          <li>Cloudflare, DNS, SSL &amp; SMTP</li>
-          <li>Staging-to-live deployments &amp; migrations</li>
-          <li>Malware, security &amp; plugin-conflict fixes</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <div class="skill-top">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 17.2a8.2 8.2 0 1 1 16.4 0" pathLength="1"/><path d="M12 17.2l4.2-5.1" pathLength="1"/><path d="M6.6 12.6l1 .7M12 8.9v1.2M17.4 12.6l-1 .7" pathLength="1"/></svg></span>
-          <span class="num">04</span>
-        </div>
-        <h3>Performance &amp; SEO</h3>
-        <ul>
-          <li>Page-speed optimisation</li>
-          <li>Technical SEO — 301 redirects, .htaccess, robots.txt</li>
-          <li>Schema, meta tags &amp; XML sitemaps</li>
-          <li>Google Search Console fixes</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <div class="skill-top">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6" pathLength="1"/><circle cx="18" cy="6" r="2.6" pathLength="1"/><circle cx="12" cy="18" r="2.6" pathLength="1"/><path d="M8.6 6h6.8M7.2 8.3l3.6 7.4M16.8 8.3l-3.6 7.4" pathLength="1"/></svg></span>
-          <span class="num">05</span>
-        </div>
-        <h3>Integrations</h3>
-        <ul>
-          <li>Payment gateways &amp; shipping functionality</li>
-          <li>API integrations</li>
-          <li>CRM, email marketing, ERP &amp; accounting platforms</li>
-          <li>Google Ads tracking</li>
-        </ul>
-      </div>
-      <div class="service-card reveal">
-        <div class="skill-top">
-          <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 4.9 4.9 1.9-4.9 1.9L11 17.1l-1.9-4.9-4.9-1.9 4.9-1.9z" pathLength="1"/><path d="M18 14.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z" pathLength="1"/></svg></span>
-          <span class="num">06</span>
-        </div>
-        <h3>Tools &amp; AI</h3>
-        <ul>
-          <li>Git &amp; GitHub</li>
-          <li>Figma &amp; Photoshop</li>
-          <li>Claude AI, ChatGPT Pro, Gemini &amp; Blackbox — my daily AI pair-programmers</li>
-          <li>VS Code, supercharged with MCP connectors</li>
-        </ul>
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <p class="eyebrow center reveal">Skills &amp; expertise</p>
+      <h2 class="headline-section reveal">What I bring to your project.</h2>
+      <div class="tiles tiles-3">
+        <article class="tile reveal"><h3>WordPress &amp; Backend</h3><ul><li>PHP &amp; MySQL</li><li>Custom themes &amp; plugins</li><li>ACF, Custom Post Types &amp; WooCommerce</li><li>Drupal &amp; Shopify (intermediate)</li></ul></article>
+        <article class="tile reveal"><h3>Front End &amp; Builders</h3><ul><li>HTML5, CSS3/Sass, JavaScript</li><li>Three.js</li><li>Figma to responsive, cross-browser builds</li><li>Elementor &amp; WPBakery</li></ul></article>
+        <article class="tile reveal"><h3>Web Operations</h3><ul><li>Cloudways, cPanel, Plesk &amp; LAMP</li><li>Cloudflare, DNS, SSL &amp; SMTP</li><li>Staging-to-live deployments &amp; migrations</li><li>Malware, security &amp; plugin-conflict fixes</li></ul></article>
+        <article class="tile reveal"><h3>Performance &amp; SEO</h3><ul><li>Page-speed optimisation</li><li>301 redirects, .htaccess, robots.txt</li><li>Schema, meta tags &amp; XML sitemaps</li><li>Google Search Console fixes</li></ul></article>
+        <article class="tile reveal"><h3>Integrations</h3><ul><li>Payment gateways &amp; shipping</li><li>API integrations</li><li>CRM, email marketing, ERP &amp; accounting</li><li>Google Ads tracking</li></ul></article>
+        <article class="tile reveal"><h3>Tools &amp; AI</h3><ul><li>Git &amp; GitHub</li><li>Figma &amp; Photoshop</li><li>Claude, ChatGPT, Gemini &amp; Blackbox</li><li>VS Code with MCP connectors</li></ul></article>
       </div>
     </div>
   </section>
-  <div class="section-connector connector-2" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M25 26C63 3 31 92 70 85C108 77 67 33 101 48C136 65 131 109 111 136"/>
-      <path class="connector-head" d="M91 121L111 136L128 116"/>
-    </svg>
-  </div>
 
   <!-- FAQ -->
-  <section class="panel" id="faq">
-    <p class="pill reveal">FAQs</p>
-    <h2 class="reveal">A few things you might ask</h2>
-    <p class="faq-intro">Choose a topic around the hexagon. Hover, tap or use the arrow keys to explore.</p>
-    <div class="faq-explorer">
-      <div class="faq-orbit">
-        <svg class="faq-hex-grid" viewBox="0 0 600 600" aria-hidden="true"><polygon points="300,42 523,171 523,429 300,558 77,429 77,171"/><polygon points="300,100 472,200 472,400 300,500 128,400 128,200"/><polygon points="300,158 422,229 422,371 300,442 178,371 178,229"/><polygon points="300,216 372,258 372,342 300,384 228,342 228,258"/><path d="M300 42V558M77 171L523 429M523 171L77 429"/></svg>
-        <div class="faq-orbit-label" aria-hidden="true"><span>LET'S CONNECT</span><strong>Ask<br>Faiq.</strong><i>5 topics. Clear answers.</i></div>
-        <div class="faq-topics" role="tablist" aria-label="Frequently asked question topics"><button type="button" class="faq-topic faq-topic-0 is-active" role="tab" id="faq-tab-0" aria-selected="true" aria-controls="faq-answer-0" tabindex="0"><span class="faq-topic-number" aria-hidden="true">01</span><span>Specialisation</span></button><button type="button" class="faq-topic faq-topic-1" role="tab" id="faq-tab-1" aria-selected="false" aria-controls="faq-answer-1" tabindex="-1"><span class="faq-topic-number" aria-hidden="true">02</span><span>Hosting & migrations</span></button><button type="button" class="faq-topic faq-topic-2" role="tab" id="faq-tab-2" aria-selected="false" aria-controls="faq-answer-2" tabindex="-1"><span class="faq-topic-number" aria-hidden="true">03</span><span>Custom builds</span></button><button type="button" class="faq-topic faq-topic-3" role="tab" id="faq-tab-3" aria-selected="false" aria-controls="faq-answer-3" tabindex="-1"><span class="faq-topic-number" aria-hidden="true">04</span><span>SEO & analytics</span></button><button type="button" class="faq-topic faq-topic-4" role="tab" id="faq-tab-4" aria-selected="false" aria-controls="faq-answer-4" tabindex="-1"><span class="faq-topic-number" aria-hidden="true">05</span><span>Location</span></button></div>
-        <a class="faq-contact-node" href="#contact"><span aria-hidden="true">↗</span> Let's talk</a>
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <h2 class="headline-section reveal">Questions? Answers.</h2>
+      <div class="faq reveal">
+        <details><summary>What do you specialise in?</summary><p>WordPress and PHP development — custom themes, plugins and WooCommerce builds — together with the website operations that keep them running: hosting, deployments, performance, security and technical SEO.</p></details>
+        <details><summary>Can you handle hosting, migration and DNS?</summary><p>Yes. I work across Cloudways, cPanel, Plesk and Cloudflare — handling DNS, SSL, SMTP, staging-to-live deployments and migrations. My migrations have run with zero downtime.</p></details>
+        <details><summary>Do you build custom WordPress functionality?</summary><p>Yes — custom themes and plugins with PHP and MySQL, ACF and Custom Post Types, dynamic filtering and taxonomies, WooCommerce payment and shipping, and API integrations with CRM, ERP and other platforms.</p></details>
+        <details><summary>Can you help with SEO and analytics?</summary><p>Yes. I handle page-speed optimisation and technical SEO — redirects, schema, XML sitemaps and Google Search Console fixes — plus Google Ads tracking.</p></details>
+        <details><summary>Where are you based?</summary><p>I'm based in Kuala Lumpur, Malaysia, and work as a Senior Web Developer at Sterrific. I've delivered websites for clients in Malaysia and Singapore.</p></details>
       </div>
-      <div class="faq-answers"><div class="faq-answer" role="tabpanel" id="faq-answer-0" aria-labelledby="faq-tab-0" tabindex="0"><span class="faq-answer-index">01 / 05</span><h3>What do you specialise in?</h3><p>WordPress and PHP development — custom themes, plugins and WooCommerce builds — together with the website operations that keep them running: hosting, deployments, performance, security and technical SEO.</p><a href="#contact" class="faq-answer-link">Discuss your project <span aria-hidden="true">↗</span></a></div><div class="faq-answer" role="tabpanel" id="faq-answer-1" aria-labelledby="faq-tab-1" tabindex="0" hidden><span class="faq-answer-index">02 / 05</span><h3>Can you handle hosting, migration and DNS?</h3><p>Yes. I work across Cloudways, cPanel, Plesk and Cloudflare — handling DNS, SSL, SMTP, staging-to-live deployments and migrations. My migrations have run with zero downtime.</p><a href="#contact" class="faq-answer-link">Discuss your project <span aria-hidden="true">↗</span></a></div><div class="faq-answer" role="tabpanel" id="faq-answer-2" aria-labelledby="faq-tab-2" tabindex="0" hidden><span class="faq-answer-index">03 / 05</span><h3>Do you build custom WordPress functionality?</h3><p>Yes — custom themes and plugins with PHP and MySQL, ACF and Custom Post Types, dynamic filtering and taxonomies, WooCommerce payment and shipping functionality, and API integrations with CRM, ERP and other platforms.</p><a href="#contact" class="faq-answer-link">Discuss your project <span aria-hidden="true">↗</span></a></div><div class="faq-answer" role="tabpanel" id="faq-answer-3" aria-labelledby="faq-tab-3" tabindex="0" hidden><span class="faq-answer-index">04 / 05</span><h3>Can you help with SEO and analytics?</h3><p>Yes. I handle page-speed optimisation and technical SEO — redirects, schema, XML sitemaps and Google Search Console fixes — plus Google Ads tracking.</p><a href="#contact" class="faq-answer-link">Discuss your project <span aria-hidden="true">↗</span></a></div><div class="faq-answer" role="tabpanel" id="faq-answer-4" aria-labelledby="faq-tab-4" tabindex="0" hidden><span class="faq-answer-index">05 / 05</span><h3>Where are you based?</h3><p>I'm based in Kuala Lumpur, Malaysia, and currently work as a Senior Web Developer at Sterrific. I've delivered websites for clients in Malaysia and Singapore.</p><a href="#contact" class="faq-answer-link">Discuss your project <span aria-hidden="true">↗</span></a></div></div>
     </div>
   </section>
-  <div class="section-connector connector-2" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M22 22C82-9 145 30 132 74C118 120 51 103 65 74C80 42 117 82 101 119L89 138"/>
-      <path class="connector-head" d="M72 117L89 138L110 119"/>
-    </svg>
-  </div>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="hero-media" aria-hidden="true">
-      <span class="glow g1"></span>
-      <span class="glow g2"></span>
-      <canvas class="particles"></canvas>
-    </div>
-    <div class="contact-orbit-scene" aria-hidden="true"><svg viewBox="0 0 1200 700" fill="none"><ellipse cx="600" cy="350" rx="540" ry="260" stroke="#72dcff" stroke-opacity=".18" transform="rotate(-16 600 350)"/><ellipse cx="600" cy="350" rx="570" ry="210" stroke="#72dcff" stroke-opacity=".09" stroke-dasharray="5 16" transform="rotate(17 600 350)"/><g class="contact-planet"><circle cx="1000" cy="140" r="48" fill="#1354a6" fill-opacity=".45"/><path d="M962 119Q1014 102 1032 150M958 140Q1008 124 1041 159" stroke="#81e7ff" stroke-opacity=".22" stroke-width="8"/><ellipse cx="1000" cy="140" rx="78" ry="17" stroke="#9beaff" stroke-opacity=".5" stroke-width="3" transform="rotate(-25 1000 140)"/></g><g class="contact-satellite" transform="translate(135 445) rotate(-20)"><rect x="-15" y="-14" width="30" height="28" rx="5" fill="#9aeaff" fill-opacity=".7"/><path d="M-16-1H-70M16-1H70" stroke="#72dcff" stroke-width="3"/><rect x="-73" y="-23" width="42" height="44" rx="3" fill="#145cff" fill-opacity=".4" stroke="#72dcff" stroke-opacity=".6"/><rect x="31" y="-23" width="42" height="44" rx="3" fill="#145cff" fill-opacity=".4" stroke="#72dcff" stroke-opacity=".6"/><path d="M-52-22V20M52-22V20M-72-1H-32M32-1H72M0-14V-35M-9-36Q0-48 9-36" stroke="#a2eaff" stroke-opacity=".5"/></g><path d="M230 150v18m-9-9h18M950 540v16m-8-8h16M1080 350v12m-6-6h12" stroke="#bceeff" stroke-opacity=".55" stroke-width="2"/></svg></div>
-    <div class="contact-body">
-      <p class="pill pill-accent reveal">Mission control</p>
-      <h2 class="reveal">Ready for your<br>next launch?</h2>
-      <p class="reveal">Let’s turn your next idea into a website that’s ready for take-off. Send a signal through any of the channels below.</p>
-      <div class="contact-links">
-        <a href="mailto:muhammadfaiqzharfan.johari@gmail.com" class="contact-link reveal">
-          <span class="contact-label">Email</span>
-          <span class="contact-value">muhammadfaiqzharfan.johari@gmail.com</span>
-        </a>
-        <a href="https://wa.link/dkr48l" target="_blank" rel="noopener noreferrer" class="contact-link reveal">
-          <span class="contact-label">WhatsApp</span>
-          <span class="contact-value">Message me directly →</span>
-        </a>
-        <a href="https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/" target="_blank" rel="noopener noreferrer" class="contact-link reveal">
-          <span class="contact-label">LinkedIn</span>
-          <span class="contact-value">muhammadfaiqzharfanjohari1997</span>
-        </a>
-        <a href="assets/Muhammad_Faiq_Zharfan_Johari_CV_2026.pdf?v=20261104" target="_blank" rel="noopener noreferrer" class="contact-link reveal">
-          <span class="contact-label">Resume</span>
-          <span class="contact-value">View full CV ↗</span>
-        </a>
+  <section class="section contact contact-dark" id="contact">
+    <div class="container narrow">
+      <h2 class="headline-hero small reveal">Ready for your next launch?</h2>
+      <p class="hero-sub reveal">Let’s turn your next idea into a website that’s ready to grow.</p>
+      <div class="cta-row reveal">
+        <a class="button" href="mailto:muhammadfaiqzharfan.johari@gmail.com">Email me</a>
+        <a class="link-chevron" href="https://wa.link/dkr48l" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
       </div>
+      <ul class="contact-list reveal">
+        <li><span>Email</span><a href="mailto:muhammadfaiqzharfan.johari@gmail.com">muhammadfaiqzharfan.johari@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/" target="_blank" rel="noopener noreferrer">muhammadfaiqzharfanjohari1997</a></li>
+        <li><span>Resume</span><a href="assets/Muhammad_Faiq_Zharfan_Johari_CV_2026.pdf?v=20261104" target="_blank" rel="noopener noreferrer">View full CV</a></li>
+      </ul>
     </div>
   </section>
-  <div class="section-connector connector-0" aria-hidden="true">
-    <svg viewBox="0 0 160 150" fill="none" focusable="false">
-      <path class="connector-stroke" d="M25 26C63 3 31 92 70 85C108 77 67 33 101 48C136 65 131 109 111 136"/>
-      <path class="connector-head" d="M91 121L111 136L128 116"/>
-    </svg>
-  </div>
-
 </main>
 
-<footer class="shell landscape-footer">
-  <div class="footer-landscape" aria-hidden="true">
-    <svg viewBox="0 0 1600 650" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="footerSky" x2="0" y2="1"><stop stop-color="#071b3d"/><stop offset="1" stop-color="#205ca1"/></linearGradient>
-        <linearGradient id="footerFar" x2=".2" y2="1"><stop stop-color="#8ae3ec"/><stop offset="1" stop-color="#267ab8"/></linearGradient>
-        <linearGradient id="footerHill" x2=".6" y2="1"><stop stop-color="#36b7e3"/><stop offset=".6" stop-color="#125ad3"/><stop offset="1" stop-color="#073383"/></linearGradient>
-        <linearGradient id="footerFront" x2=".3" y2="1"><stop stop-color="#398df0"/><stop offset=".7" stop-color="#0b40b6"/><stop offset="1" stop-color="#06245b"/></linearGradient>
-        <linearGradient id="footerRoad" x2=".7" y2="1"><stop stop-color="#a4e8f0"/><stop offset="1" stop-color="#d2f8ff"/></linearGradient>
-        <pattern id="footerGrass" width="36" height="32" patternUnits="userSpaceOnUse"><path d="M7 22l1-5m16 12 1-4" stroke="#8de8ff" stroke-width="1.2" opacity=".22"/><circle cx="17" cy="9" r="1" fill="#b6efff" opacity=".25"/></pattern>
-      </defs>
-      <rect width="1600" height="650" fill="url(#footerSky)" opacity="0"/>
-      <path d="M0 240Q180 140 410 225T850 225Q1090 120 1300 200T1600 195V650H0Z" fill="url(#footerFar)"/>
-      <path d="M0 260C280 150 420 200 690 335S1150 390 1600 210V650H0Z" fill="url(#footerHill)"/>
-      <path d="M1600 270C1400 160 1230 200 1020 330S500 510 0 365V650H1600Z" fill="url(#footerFront)"/>
-      <path d="M0 260C280 150 420 200 690 335S1150 390 1600 210V650H0Z" fill="url(#footerGrass)"/>
-      <path d="M1600 270C1400 160 1230 200 1020 330S500 510 0 365V650H1600Z" fill="url(#footerGrass)"/>
-      <path d="M870 274C1075 338 1090 355 934 408C768 464 633 506 692 650H985C800 523 872 489 1012 423C1160 351 1069 316 870 274Z" fill="#06265a" opacity=".3" transform="translate(0 9)"/>
-      <path d="M870 274C1075 338 1090 355 934 408C768 464 633 506 692 650H985C800 523 872 489 1012 423C1160 351 1069 316 870 274Z" fill="url(#footerRoad)"/>
-      <path d="M870 274C1104 338 1117 353 973 414S748 518 837 650" fill="none" stroke="#3d8fb6" stroke-width="2.5" opacity=".6"/>
-      <path d="M870 274C1075 338 1090 355 934 408C768 464 633 506 692 650M870 274C1069 316 1160 351 1012 423C872 489 800 523 985 650" fill="none" stroke="#e4fcff" opacity=".45" stroke-width="2"/>
-      <g transform="translate(978 383) rotate(-18)">
-        <ellipse cx="0" cy="17" rx="26" ry="8" fill="#06234d" opacity=".3"/>
-        <rect x="-19" y="-9" width="38" height="24" rx="7" fill="#ecfaff"/>
-        <path d="M-12-7h24l-4-8H-8Z" fill="#78cbe8"/>
-        <rect x="-11" y="-5" width="22" height="11" rx="3" fill="#1553a4"/>
-        <rect x="-21" y="4" width="4" height="7" rx="2" fill="#071936"/><rect x="17" y="4" width="4" height="7" rx="2" fill="#071936"/>
-        <path d="M-14 11h7m14 0h7" stroke="#6fc7ef" stroke-width="2"/>
-      </g>
-    </svg>
-  </div>
-  <div class="footer-panel">
-    <div class="footer-cta">
-      <div class="fc-copy">
-        <span class="fc-status"><i></i>Available for new projects</span>
-        <p class="fc-title">Have a website in mind? <span>Let's build it.</span></p>
-      </div>
-      <div class="fc-actions">
-        <button type="button" class="fc-copy-email" data-email="muhammadfaiqzharfan.johari@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="fc-copy-label">Copy email</span></button>
-        <a href="#contact" class="btn fc-talk">Let's talk <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
+<footer class="footer">
+  <div class="container">
+    <p class="footer-note">Senior WordPress / PHP Developer building and operating fast, secure websites — from development to hosting, deployments, performance &amp; SEO.</p>
     <div class="footer-cols">
-      <div class="footer-brand">
-        <span class="footer-wordmark">Faiq Zharfan<span aria-hidden="true">.</span></span>
-        <a class="footer-logo" href="#top" aria-label="Faiq Zharfan home"><img src="assets/logo-mark-192.png?v=5" alt="" width="52" height="44"></a>
-        <p>Senior WordPress / PHP Developer building and operating fast, secure websites — from development to hosting, deployments, performance &amp; SEO.</p>
-      </div>
-      <div>
-        <h4>Quick links</h4>
-        <ul>
-          <li><a href="#top">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#playground">Playground</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#faq">FAQs</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="mailto:muhammadfaiqzharfan.johari@gmail.com" class="fl-ic"><span class="fl-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></span>Email</a></li>
-          <li><a href="https://wa.link/dkr48l" target="_blank" rel="noopener noreferrer" class="fl-ic"><span class="fl-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.2 9.3c.2 1.9 1.6 3.6 3.6 4.4l1.1-1 1.6.7-.3 1.4c-2.9.3-6.3-2.6-6.9-5.6l1.3-.6.8 1.6z"/></svg></span>WhatsApp</a></li>
-          <li><a href="https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/" target="_blank" rel="noopener noreferrer" class="fl-ic"><span class="fl-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16"/></svg></span>LinkedIn</a></li>
-          <li><a href="assets/Muhammad_Faiq_Zharfan_Johari_CV_2026.pdf?v=20261104" target="_blank" rel="noopener noreferrer" class="fl-ic"><span class="fl-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></svg></span>Resume</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Based in</h4>
-        <p>Kuala Lumpur, Malaysia</p>
-        <h4>Currently</h4>
-        <p>Senior Web Developer at Sterrific</p>
-      </div>
+      <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#playground">Playground</a></li><li><a href="#skills">Skills</a></li><li><a href="#faq">FAQs</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="mailto:muhammadfaiqzharfan.johari@gmail.com">Email</a></li><li><a href="https://wa.link/dkr48l" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="assets/Muhammad_Faiq_Zharfan_Johari_CV_2026.pdf?v=20261104" target="_blank" rel="noopener noreferrer">Resume</a></li></ul></div>
+      <div><h4>Based in</h4><ul><li>Kuala Lumpur, Malaysia</li></ul><h4>Currently</h4><ul><li>Senior Web Developer at Sterrific</li></ul></div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Faiq Zharfan. All rights reserved.</span>
-      <a href="#top" class="to-top">Launch to the top <span class="to-top-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span></a>
-    </div>
+    <div class="footer-legal"><span>Copyright © 2026 Faiq Zharfan. All rights reserved.</span><a href="#top">Back to top</a></div>
   </div>
 </footer>
-
-<script src="tech-text.js" defer></script>
-<script src="option-wheel.js" defer></script>
-<script src="dock.js" defer></script>
-<script src="rubber-segment.js" defer></script>
-<script src="true-focus.js" defer></script>
-<script src="gradual-blur.js" defer></script>
-<script src="script.js?v=20261118-hero" defer></script>
-<script src="play-cards.js?v=20261118" defer></script>
-<script src="skill-cards.js?v=20261118" defer></script>
-<script src="work-cards.js?v=20261118" defer></script>
-<script src="more-cards.js?v=20261118" defer></script>
-<script src="hero-mc.js?v=20261118c" defer></script>
-<script src="about-mc.js?v=20261118" defer></script>
-<script src="footer-mc.js?v=20261118" defer></script>
 </body>
 </html>
