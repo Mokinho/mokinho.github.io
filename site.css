@@ -52,7 +52,10 @@ ul, ol { padding: 0; list-style: none; }
   border-bottom: 1px solid rgba(0, 0, 0, .08);
 }
 .gn-inner { width: min(100% - 44px, 1024px); height: 100%; margin-inline: auto; display: flex; align-items: center; gap: 24px; }
-.gn-logo img { width: 22px; height: 22px; filter: brightness(0); opacity: .88; }
+.gn-logo { --lh: 26px; position: relative; display: block; flex: none; overflow: hidden;
+  width: calc(var(--lh) * 1155 / 591); height: var(--lh); }
+.gn-logo img { position: absolute; max-width: none; height: auto;
+  width: calc(var(--lh) * 1536 / 591); left: calc(var(--lh) * -192 / 591); top: calc(var(--lh) * -152 / 591); }
 .gn-links { display: flex; gap: 32px; margin-inline: auto; }
 .gn-links a, .gn-cta { font-size: .75rem; letter-spacing: -.01em; color: rgba(0, 0, 0, .8); transition: color .2s ease; }
 .gn-links a:hover { color: #000; text-decoration: none; }
