@@ -356,3 +356,20 @@ ul, ol { padding: 0; list-style: none; }
 html.is-loading, html.is-loading body { overflow: hidden; }
 .preloader.is-done { display: none; }
 @keyframes pl-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Apple-style secondary button: outlined blue pill ---------- */
+.link-chevron {
+  display: inline-block; padding: 10px 21px; border: 1px solid var(--blue); border-radius: 980px;
+  color: var(--blue); font-size: 1.0625rem; line-height: 1.18; text-align: center; white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, transform 100ms ease-out;
+}
+.link-chevron::after { content: none; }
+.link-chevron:hover { background: var(--blue); color: #fff; text-decoration: none; }
+.link-chevron:active { transform: scale(.97); opacity: 1; }
+.card .link-chevron, .tile .link-chevron, .feature .link-chevron { font-size: .9375rem; padding: 7px 17px; align-self: flex-start; }
+.tile-media .link-chevron { align-self: center; }
+.link-list { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.contact-dark .link-chevron { border-color: #2997ff; color: #2997ff; }
+.contact-dark .link-chevron:hover { background: #2997ff; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .link-chevron:active { transform: none; } }
+.cta-row { gap: 14px; }
