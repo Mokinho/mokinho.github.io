@@ -87,3 +87,33 @@
     });
   });
 })();
+
+/* Client logos: 3-row looping carousel on mobile (built from the same list) */
+(function () {
+  var list = document.querySelector('.logos');
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.children);
+  var wrap = document.createElement('div');
+  wrap.className = 'logo-marquee';
+  wrap.setAttribute('aria-hidden', 'true');
+  var rows = 3, per = Math.ceil(items.length / rows);
+  for (var r = 0; r < rows; r++) {
+    var group = items.slice(r * per, (r + 1) * per);
+    if (!group.length) continue;
+    var row = document.createElement('div');
+    row.className = 'lm-row' + (r % 2 ? ' lm-rev' : '');
+    var track = document.createElement('div');
+    track.className = 'lm-track';
+    track.style.setProperty('--lm-dur', (group.length * 4.5) + 's');
+    for (var k = 0; k < 2; k++) {
+      group.forEach(function (li) {
+        var c = li.cloneNode(true);
+        c.querySelectorAll('img').forEach(function (img) { img.alt = ''; img.loading = 'eager'; });
+        track.appendChild(c);
+      });
+    }
+    row.appendChild(track);
+    wrap.appendChild(row);
+  }
+  list.parentNode.insertBefore(wrap, list.nextSibling);
+})();
