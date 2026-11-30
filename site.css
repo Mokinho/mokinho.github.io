@@ -93,7 +93,7 @@ ul, ol { padding: 0; list-style: none; }
 .section-alt { background: var(--bg-alt); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 88px 22px 72px; text-align: center; }
+.hero { padding: 64px 22px 72px; text-align: center; }
 .hero .eyebrow { margin-bottom: 12px; }
 .hero-sub { max-width: 620px; margin: 20px auto 0; font-size: clamp(1.1875rem, 2.2vw, 1.5rem); line-height: 1.33; letter-spacing: .009em; color: var(--text-2); }
 .hero-media {
@@ -294,7 +294,7 @@ ul, ol { padding: 0; list-style: none; }
 .hero > :not(.hero-portrait) { position: relative; z-index: 2; }
 .hero-portrait {
   position: relative; z-index: 1;
-  width: min(100%, 980px); margin: -40px auto 0;
+  width: min(100%, 600px, 68svh); margin: -24px auto 0;
 }
 .hero-portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: brightness(1.025); }
 .hero-blur { position: absolute; inset: auto 0 0 0; height: 42%; pointer-events: none; }
@@ -307,8 +307,8 @@ ul, ol { padding: 0; list-style: none; }
 .hero-portrait .hero-trust { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 3; margin: 0; color: var(--text-2); }
 
 @media (max-width: 833px) {
-  .hero-portrait { width: 150%; margin: -20px -25% 0; max-width: none; }
-  .hero-portrait .hero-trust { padding: 0 calc(16.7% + 16px); bottom: 20px; }
+  .hero-portrait { width: 120%; margin: -12px -10% 0; max-width: none; }
+  .hero-portrait .hero-trust { padding: 0 calc(8.3% + 16px); bottom: 20px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .hero-blur i:not(:last-child) { display: none; }
