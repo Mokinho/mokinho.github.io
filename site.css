@@ -341,3 +341,18 @@ ul, ol { padding: 0; list-style: none; }
   .feature-copy { padding: 36px 28px; }
   .feature-media { min-height: 0; aspect-ratio: 4 / 5; }
 }
+
+/* ---------- Preloader: logo wipe-in, then fly through the white badge ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 1000; background: #000;
+  display: grid; place-items: center; overflow: hidden;
+  animation: pl-failsafe 0s linear 7s forwards;
+}
+.pl-logo {
+  width: min(78vw, 720px); height: auto; max-width: none;
+  transform-origin: 51.4% 31%;
+  clip-path: inset(0 100% 0 0); will-change: transform, clip-path;
+}
+html.is-loading, html.is-loading body { overflow: hidden; }
+.preloader.is-done { display: none; }
+@keyframes pl-failsafe { to { opacity: 0; visibility: hidden; } }
