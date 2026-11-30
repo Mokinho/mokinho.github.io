@@ -76,7 +76,7 @@
       g.drawImage(src, sx, sy, sw, sh, (S - dw) / 2, (S - dh) / 2, dw, dh);
       try { iconLink.href = c.toDataURL('image/png'); } catch (e) {}
     };
-    src.src = 'assets/brand/icon/image.png';
+    src.src = 'assets/opt/brand-icon.webp';
   }
 
   // Only one FAQ open at a time
