@@ -4,7 +4,8 @@
 
   // Preloader: wipe the logo in, hold, then zoom through the white badge into the page
   var pl = document.getElementById('preloader');
-  if (pl && pl.animate) {
+  if (pl && pl.animate && !doc.classList.contains('pl-skip')) {
+    try { sessionStorage.setItem('pl-seen', '1'); } catch (e) {}
     doc.classList.add('is-loading');
     var logo = pl.querySelector('.pl-logo');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
