@@ -392,3 +392,15 @@ html.pl-skip .preloader { display: none; }
 .case-stats span { display: block; margin-top: 4px; font-size: .8125rem; line-height: 1.35; color: var(--text-2); }
 .case-note { font-size: .75rem !important; color: var(--text-3) !important; margin: 0 0 20px; }
 @media (max-width: 600px) { .case-stats { gap: 8px; } .case-stats li { padding: 12px 10px 10px; } .case-stats strong { font-size: 1.0625rem; white-space: normal; } }
+
+/* Logo grid: equal columns at every width (stop wide logos stretching columns) */
+.logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.logos li { min-width: 0; }
+@media (max-width: 1068px) { .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 833px) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 600px) {
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .logos li { height: 88px; padding: 16px 20px; }
+  .logos img { max-height: 34px; }
+  .logos li.logo-revor img { height: 64px; margin: -18px 0; max-width: 100%; object-fit: contain; }
+}
