@@ -386,3 +386,9 @@ html.pl-skip .preloader { display: none; }
 .case summary::after { content: " +"; }
 .case[open] summary::after { content: " \2212"; }
 .case .case-points { margin: 12px 0 4px; }
+.case-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 8px; text-align: left; }
+.case-stats li { background: var(--bg); border-radius: 14px; padding: 14px 14px 12px; }
+.case-stats strong { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: var(--text); white-space: nowrap; }
+.case-stats span { display: block; margin-top: 4px; font-size: .8125rem; line-height: 1.35; color: var(--text-2); }
+.case-note { font-size: .75rem !important; color: var(--text-3) !important; margin: 0 0 20px; }
+@media (max-width: 600px) { .case-stats { gap: 8px; } .case-stats li { padding: 12px 10px 10px; } .case-stats strong { font-size: 1.0625rem; white-space: normal; } }
