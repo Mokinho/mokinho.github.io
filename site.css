@@ -146,7 +146,13 @@ ul, ol { padding: 0; list-style: none; }
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: center; }
 .about-photo { border-radius: var(--radius-lg); overflow: hidden; }
-.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 28%; }
+.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; filter: brightness(.992); transform: scale(1.25); transform-origin: 48% 98%; }
+.about-photo {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 95%, transparent);
+          mask-composite: intersect;
+}
 .about-copy > p { color: var(--text-2); margin-bottom: 16px; }
 .more summary { cursor: pointer; color: var(--link); list-style: none; margin: 4px 0 8px; }
 .more summary::-webkit-details-marker { display: none; }
