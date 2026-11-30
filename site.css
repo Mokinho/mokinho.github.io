@@ -375,3 +375,14 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 .cta-row { gap: 14px; }
 .logos li.logo-revor img { max-height: none; max-width: none; height: 80px; margin: -22px 0; clip-path: inset(23% 5.5% 32% 9%); }
 html.pl-skip .preloader { display: none; }
+
+/* ---------- Case studies ---------- */
+.case-points { display: grid; gap: 14px; margin: 18px 0 24px; text-align: left; }
+.case-points dt { font-size: .8125rem; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 2px; }
+.case-points dd { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--text-2); }
+.case { margin: 4px auto 0; max-width: 420px; }
+.case summary { cursor: pointer; list-style: none; color: var(--link); font-size: .9375rem; padding: 4px 0; }
+.case summary::-webkit-details-marker { display: none; }
+.case summary::after { content: " +"; }
+.case[open] summary::after { content: " \2212"; }
+.case .case-points { margin: 12px 0 4px; }
