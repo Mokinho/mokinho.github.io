@@ -373,3 +373,4 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 .contact-dark .link-chevron:hover { background: #2997ff; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .link-chevron:active { transform: none; } }
 .cta-row { gap: 14px; }
+.logos li.logo-revor img { max-height: none; max-width: none; height: 80px; margin: -22px 0; clip-path: inset(23% 5.5% 32% 9%); }
