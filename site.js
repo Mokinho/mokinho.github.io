@@ -117,3 +117,107 @@
   }
   list.parentNode.insertBefore(wrap, list.nextSibling);
 })();
+
+/* Contact finder: a few quick questions, then the right next step */
+(function () {
+  var box = document.getElementById('finder');
+  if (!box) return;
+  var EMAIL = 'muhammadfaiqzharfan.johari@gmail.com';
+  var WA = '60196369900';
+  var CV = 'assets/%5Bnew%5D%20Muhammad_Faiq_Zharfan_Johari_CV.pdf';
+  var LI = 'https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/';
+
+  function mail(subject, body) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
+  function wa(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+
+  var needs = {
+    site:  { label: 'A new website or redesign', short: 'a new website or redesign' },
+    shop:  { label: 'A WooCommerce online store', short: 'a WooCommerce online store' },
+    fix:   { label: 'Speed, security or SEO fixes', short: 'speed, security or SEO fixes' },
+    care:  { label: 'Ongoing maintenance & hosting', short: 'ongoing website maintenance and hosting' }
+  };
+
+  var Q = {
+    start: { title: 'What brings you here?', opts: [
+      { b: 'I’m hiring', s: 'Recruiter or hiring manager', go: 'hire' },
+      { b: 'I need help with a website', s: 'Business, agency or project owner', go: 'need' },
+      { b: 'Just looking around', s: 'Curious, or a fellow developer', go: 'browse' }
+    ]},
+    hire: { title: 'What would be most useful?', opts: [
+      { b: 'Read the full CV', s: 'Two pages, experience and results', end: 'cv' },
+      { b: 'Arrange an interview', s: 'Email or WhatsApp', go: 'hireHow' },
+      { b: 'Connect on LinkedIn', s: 'See my profile and network', end: 'linkedin' }
+    ]},
+    hireHow: { title: 'How should we talk?', opts: [
+      { b: 'Email', s: 'Subject and message filled in for you', end: 'hireEmail' },
+      { b: 'WhatsApp', s: 'Quick message, filled in for you', end: 'hireWa' }
+    ]},
+    need: { title: 'What do you need?', opts: Object.keys(needs).map(function (k) { return { b: needs[k].label, go: 'needHow', set: k }; }) },
+    needHow: { title: 'How should I get back to you?', opts: [
+      { b: 'Email', s: 'Best for a detailed brief', end: 'needEmail' },
+      { b: 'WhatsApp', s: 'Best for a quick chat', end: 'needWa' }
+    ]},
+    browse: { title: 'What would you like to see?', opts: [
+      { b: 'Selected work', s: 'Case studies and client projects', end: 'work' },
+      { b: 'The 3D portfolio', s: 'Drive through it with Three.js', end: 'drive' },
+      { b: 'Connect on LinkedIn', s: 'Say hello', end: 'linkedin' }
+    ]}
+  };
+
+  function result(key, need) {
+    var n = needs[need] || needs.site;
+    switch (key) {
+      case 'cv': return { h: 'Here’s my full CV.', p: 'Experience, results and selected projects on two pages.', a: [{ t: 'View full CV', href: CV, ext: 1 }, { t: 'Email me', href: mail('Senior WordPress / PHP Developer role', 'Hi Faiq,\n\nI read your CV and would like to talk about a role.\n\nCompany:\nRole:\nBest time to talk:\n\nThanks,\n'), sec: 1 }] };
+      case 'linkedin': return { h: 'Let’s connect on LinkedIn.', p: 'Send me a request and a short note.', a: [{ t: 'Open LinkedIn', href: LI, ext: 1 }] };
+      case 'hireEmail':
+        var hs = 'Interview — Senior WordPress / PHP Developer';
+        return { h: 'Your email is ready.', p: 'It opens in your mail app with everything filled in. Just add your details and send.', subj: hs, a: [{ t: 'Open email', href: mail(hs, 'Hi Faiq,\n\nI came across your portfolio and would like to arrange an interview.\n\nCompany:\nRole:\nPreferred dates and times:\n\nThanks,\n') }, { t: 'View full CV', href: CV, ext: 1, sec: 1 }] };
+      case 'hireWa': return { h: 'Your WhatsApp message is ready.', p: 'It opens WhatsApp with a message filled in, ready to send.', a: [{ t: 'Open WhatsApp', href: wa('Hi Faiq, I saw your portfolio and would like to arrange an interview for a WordPress / PHP role.'), ext: 1 }, { t: 'View full CV', href: CV, ext: 1, sec: 1 }] };
+      case 'needEmail':
+        var ns = 'Project enquiry — ' + n.label;
+        return { h: 'Your email is ready.', p: 'It opens in your mail app with the subject and a short brief filled in. Add a few details and send.', subj: ns, a: [{ t: 'Open email', href: mail(ns, 'Hi Faiq,\n\nI’m looking for help with ' + n.short + '.\n\nCompany / current website:\nWhat I need:\nTimeline:\nBudget range:\n\nThanks,\n') }, { t: 'See selected work', href: '#work', sec: 1 }] };
+      case 'needWa': return { h: 'Your WhatsApp message is ready.', p: 'It opens WhatsApp with a message filled in, ready to send.', a: [{ t: 'Open WhatsApp', href: wa('Hi Faiq, I found your portfolio. I’m looking for help with ' + n.short + '.'), ext: 1 }, { t: 'See selected work', href: '#work', sec: 1 }] };
+      case 'work': return { h: 'Take a look at my work.', p: 'Case studies from Yokohama Tyre, Sterrific and more.', a: [{ t: 'See selected work', href: '#work' }] };
+      case 'drive': return { h: 'Take it for a drive.', p: 'A 3D portfolio built with Three.js. Keyboard or touch.', a: [{ t: 'Open 3D portfolio', href: 'faiqzharfan/', ext: 1 }] };
+    }
+  }
+
+  var trail = [], need = null;
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function meta(stepNo) {
+    var dots = '';
+    for (var i = 1; i <= 3; i++) dots += '<i class="' + (i <= stepNo ? 'on' : '') + '"></i>';
+    return '<div class="finder-meta">' + (trail.length ? '<button type="button" class="finder-back">‹ Back</button>' : '<span>A few quick questions</span>') + '<span class="finder-dots" aria-hidden="true">' + dots + '</span></div>';
+  }
+  function focusFirst() { var f = box.querySelector('h3'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
+  function show(id, moveFocus) {
+    var q = Q[id];
+    box.innerHTML = '<div class="finder-step">' + meta(trail.length + 1) + '<h3>' + q.title + '</h3><div class="finder-opts">' +
+      q.opts.map(function (o, i) { return '<button type="button" class="finder-opt" data-i="' + i + '"><span><b>' + esc(o.b) + '</b>' + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div>';
+    box.querySelectorAll('.finder-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var o = q.opts[+btn.getAttribute('data-i')];
+        if (o.set) need = o.set;
+        trail.push(id);
+        if (o.go) show(o.go, true); else end(o.end);
+      });
+    });
+    bindBack();
+    if (moveFocus) focusFirst();
+  }
+  function end(key) {
+    var r = result(key, need);
+    box.innerHTML = '<div class="finder-step">' + meta(3) + '<div class="finder-result"><p class="eyebrow">Your next step</p><h3>' + r.h + '</h3><p>' + r.p + '</p>' +
+      (r.subj ? '<div class="finder-preview"><strong>To:</strong> ' + EMAIL + '<br><strong>Subject:</strong> ' + esc(r.subj) + '</div>' : '') +
+      '<div class="cta-row">' + r.a.map(function (a) { return '<a class="' + (a.sec ? 'link-chevron' : 'button') + '" href="' + a.href + '"' + (a.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + a.t + '</a>'; }).join('') +
+      '</div></div><p style="margin-top:18px"><button type="button" class="finder-back finder-restart">Start over</button></p></div>';
+    box.querySelector('.finder-restart').addEventListener('click', function () { trail = []; need = null; show('start', true); });
+    bindBack();
+    focusFirst();
+  }
+  function bindBack() {
+    var b = box.querySelector('.finder-meta .finder-back');
+    if (b) b.addEventListener('click', function () { show(trail.pop(), true); });
+  }
+  show('start', false);
+})();
