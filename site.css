@@ -464,7 +464,7 @@ html.pl-skip .preloader { display: none; }
 #more-work { overflow-x: clip; }
 .rails { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; margin-top: 8px; }
 .rail-group { min-width: 0; }
-.rail-title { font-size: 1.75rem; line-height: 1.14; font-weight: 600; letter-spacing: -.015em; color: var(--text-2); margin-bottom: 24px; }
+.rail-title { font-size: 1.3125rem; line-height: 1.24; font-weight: 600; letter-spacing: -.01em; color: var(--text-2); margin-bottom: 20px; }
 .rail-title strong { color: var(--text); font-weight: 600; }
 .rail {
   display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
@@ -481,7 +481,7 @@ html.pl-skip .preloader { display: none; }
 .rail-btn:disabled { opacity: .4; cursor: default; }
 @media (max-width: 833px) {
   .rails { gap: 48px; }
-  .rail-title { font-size: 1.5rem; }
+  .rail-title { font-size: 1.1875rem; }
   .rail-nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rail { scroll-behavior: auto; } }
