@@ -485,3 +485,6 @@ html.pl-skip .preloader { display: none; }
   .rail-nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rail { scroll-behavior: auto; } }
+
+/* Skills: FAIQ badge icons */
+.tile-icon { display: block; width: 72px; height: auto; color: var(--text); margin-bottom: 22px; }
