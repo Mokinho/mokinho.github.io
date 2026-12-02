@@ -221,3 +221,24 @@
   }
   show('start', false);
 })();
+
+/* More projects: slider arrows */
+(function () {
+  document.querySelectorAll('.rail-group').forEach(function (g) {
+    var rail = g.querySelector('.rail');
+    var prev = g.querySelector('.rail-btn[data-dir="-1"]');
+    var next = g.querySelector('.rail-btn[data-dir="1"]');
+    if (!rail || !prev || !next) return;
+    function step() { var c = rail.querySelector('.card'); return c ? (c.getBoundingClientRect().width + 20) * Math.max(1, Math.floor(rail.clientWidth / (c.getBoundingClientRect().width + 20)) - 1) : rail.clientWidth * 0.8; }
+    function update() {
+      var max = rail.scrollWidth - rail.clientWidth - 2;
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft >= max;
+    }
+    prev.addEventListener('click', function () { rail.scrollBy({ left: -step() }); });
+    next.addEventListener('click', function () { rail.scrollBy({ left: step() }); });
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
