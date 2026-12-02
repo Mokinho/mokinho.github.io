@@ -459,3 +459,29 @@ html.pl-skip .preloader { display: none; }
   .finder-opt { padding: 16px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .finder-step { animation: none; } }
+
+/* More projects: grouped sliders (Apple Store style), same cards */
+#more-work { overflow-x: clip; }
+.rails { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; margin-top: 8px; }
+.rail-group { min-width: 0; }
+.rail-title { font-size: 1.75rem; line-height: 1.14; font-weight: 600; letter-spacing: -.015em; color: var(--text-2); margin-bottom: 24px; }
+.rail-title strong { color: var(--text); font-weight: 600; }
+.rail {
+  display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  --bleed: max(22px, calc((100vw - 1024px) / 2));
+  margin-inline: calc(-1 * var(--bleed)); padding: 4px var(--bleed) 24px; scroll-padding-inline: var(--bleed);
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.rail > .card { flex: 0 0 min(328px, 80vw); scroll-snap-align: start; }
+.rail-nav { display: flex; justify-content: flex-end; gap: 14px; margin-top: 4px; }
+.rail-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #e8e8ed; color: var(--text); font-size: 22px; line-height: 1; display: grid; place-items: center; padding-bottom: 2px; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
+.rail-btn:hover:not(:disabled) { background: #dcdce1; }
+.rail-btn:disabled { opacity: .4; cursor: default; }
+@media (max-width: 833px) {
+  .rails { gap: 48px; }
+  .rail-title { font-size: 1.5rem; }
+  .rail-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rail { scroll-behavior: auto; } }
