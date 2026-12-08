@@ -124,7 +124,7 @@
   if (!box) return;
   var EMAIL = 'muhammadfaiqzharfan.johari@gmail.com';
   var WA = '60196369900';
-  var CV = 'assets/%5Bnew%5D%20Muhammad_Faiq_Zharfan_Johari_CV.pdf';
+  var CV = 'assets/Muhammad_Faiq_Zharfan_Johari_CV.pdf';
   var LI = 'https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/';
 
   function mail(subject, body) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
@@ -132,7 +132,7 @@
 
   var needs = {
     site:  { label: 'A new website or redesign', short: 'a new website or redesign' },
-    shop:  { label: 'A WooCommerce online store', short: 'a WooCommerce online store' },
+    shop:  { label: 'An online store or web app', short: 'an online store or web app' },
     fix:   { label: 'Speed, security or SEO fixes', short: 'speed, security or SEO fixes' },
     care:  { label: 'Ongoing maintenance & hosting', short: 'ongoing website maintenance and hosting' }
   };
@@ -140,7 +140,7 @@
   var Q = {
     start: { title: 'What brings you here?', opts: [
       { b: 'I’m hiring', s: 'Recruiter or hiring manager', go: 'hire' },
-      { b: 'I need help with a website', s: 'Business, agency or project owner', go: 'need' },
+      { b: 'I need help with a project', s: 'Business, agency or project owner', go: 'need' },
       { b: 'Just looking around', s: 'Curious, or a fellow developer', go: 'browse' }
     ]},
     hire: { title: 'What would be most useful?', opts: [
@@ -167,12 +167,12 @@
   function result(key, need) {
     var n = needs[need] || needs.site;
     switch (key) {
-      case 'cv': return { h: 'Here’s my full CV.', p: 'Experience, results and selected projects on two pages.', a: [{ t: 'View full CV', href: CV, ext: 1 }, { t: 'Email me', href: mail('Senior WordPress / PHP Developer role', 'Hi Faiq,\n\nI read your CV and would like to talk about a role.\n\nCompany:\nRole:\nBest time to talk:\n\nThanks,\n'), sec: 1 }] };
+      case 'cv': return { h: 'Here’s my full CV.', p: 'Experience, results and selected projects on two pages.', a: [{ t: 'View full CV', href: CV, ext: 1 }, { t: 'Email me', href: mail('Web Developer role', 'Hi Faiq,\n\nI read your CV and would like to talk about a role.\n\nCompany:\nRole:\nBest time to talk:\n\nThanks,\n'), sec: 1 }] };
       case 'linkedin': return { h: 'Let’s connect on LinkedIn.', p: 'Send me a request and a short note.', a: [{ t: 'Open LinkedIn', href: LI, ext: 1 }] };
       case 'hireEmail':
-        var hs = 'Interview — Senior WordPress / PHP Developer';
+        var hs = 'Interview — Web Developer role';
         return { h: 'Your email is ready.', p: 'It opens in your mail app with everything filled in. Just add your details and send.', subj: hs, a: [{ t: 'Open email', href: mail(hs, 'Hi Faiq,\n\nI came across your portfolio and would like to arrange an interview.\n\nCompany:\nRole:\nPreferred dates and times:\n\nThanks,\n') }, { t: 'View full CV', href: CV, ext: 1, sec: 1 }] };
-      case 'hireWa': return { h: 'Your WhatsApp message is ready.', p: 'It opens WhatsApp with a message filled in, ready to send.', a: [{ t: 'Open WhatsApp', href: wa('Hi Faiq, I saw your portfolio and would like to arrange an interview for a WordPress / PHP role.'), ext: 1 }, { t: 'View full CV', href: CV, ext: 1, sec: 1 }] };
+      case 'hireWa': return { h: 'Your WhatsApp message is ready.', p: 'It opens WhatsApp with a message filled in, ready to send.', a: [{ t: 'Open WhatsApp', href: wa('Hi Faiq, I saw your portfolio and would like to arrange an interview for a web developer role.'), ext: 1 }, { t: 'View full CV', href: CV, ext: 1, sec: 1 }] };
       case 'needEmail':
         var ns = 'Project enquiry — ' + n.label;
         return { h: 'Your email is ready.', p: 'It opens in your mail app with the subject and a short brief filled in. Add a few details and send.', subj: ns, a: [{ t: 'Open email', href: mail(ns, 'Hi Faiq,\n\nI’m looking for help with ' + n.short + '.\n\nCompany / current website:\nWhat I need:\nTimeline:\nBudget range:\n\nThanks,\n') }, { t: 'See selected work', href: '#work', sec: 1 }] };

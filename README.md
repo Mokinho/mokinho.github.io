@@ -1,6 +1,6 @@
 # Faiq Zharfan — Portfolio
 
-Personal portfolio of **Faiq Zharfan**, Senior WordPress / PHP Developer based in Kuala Lumpur.
+Personal portfolio of **Faiq Zharfan**, Full-Stack Web Developer based in Kuala Lumpur.
 
 **Live site:** https://mokinho.github.io
 
