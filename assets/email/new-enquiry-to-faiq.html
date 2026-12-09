@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>New {{enquiry_type}} from {{from_name}}</title>
+<style>
+body { margin:0; padding:0; background:#f5f5f7; }
+a { color:#0066cc; text-decoration:none; }
+@media (max-width:620px) {
+.container { width:100% !important; }
+.px { padding-left:24px !important; padding-right:24px !important; }
+.h1 { font-size:32px !important; line-height:36px !important; }
+.stack { display:block !important; width:100% !important; }
+.stack-gap { padding-top:12px !important; padding-left:0 !important; }
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f7;-webkit-text-size-adjust:100%;">
+<!-- Inbox preview text -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f5f5f7;">{{from_name}} from {{company}} sent you a message through your portfolio. Reply in one tap.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f5f7;">
+<tr><td align="center" style="padding:32px 12px;">
+<table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:28px;overflow:hidden;">
+<!-- Glow header -->
+<tr>
+<td background="https://mokinho.github.io/assets/email/email-glow.jpg" bgcolor="#f3f1fb" style="background:#f3f1fb url('https://mokinho.github.io/assets/email/email-glow.jpg') center top / cover no-repeat;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="px" style="padding:36px 48px 0;" align="left">
+<img src="https://mokinho.github.io/assets/email/email-logo.png" width="62" height="32" alt="FAIQ" style="display:block;border:0;width:62px;height:auto;">
+</td>
+<td class="px" style="padding:36px 48px 0;" align="right">
+<span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;color:#1d1d1f;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.06);border-radius:999px;padding:6px 12px;">&#9679;&nbsp; {{enquiry_label}}</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" class="px" style="padding:52px 48px 8px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<p style="margin:0 0 10px;font-size:15px;line-height:20px;font-weight:600;color:#0066cc;">New message from your portfolio</p>
+<h1 class="h1" style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-0.6px;color:#1d1d1f;">{{enquiry_type}}<br><span style="color:#86868b;">from {{from_name}}.</span></h1>
+</td>
+</tr>
+<tr>
+<td colspan="2" class="px" style="padding:22px 48px 40px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<!-- Primary + secondary buttons -->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="stack" style="border-radius:999px;background:#1d1d1f;">
+<a href="mailto:{{from_email}}?subject={{reply_subject}}" style="display:inline-block;padding:13px 24px;font-size:15px;font-weight:600;color:#ffffff;border-radius:999px;">Reply to {{from_name}}</a>
+</td>
+<td class="stack stack-gap" style="padding-left:12px;">
+<a href="mailto:{{from_email}}" style="display:inline-block;padding:13px 4px;font-size:15px;font-weight:500;color:#0066cc;">{{from_email}} &rsaquo;</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<!-- Message -->
+<tr>
+<td class="px" style="padding:8px 48px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<p style="margin:0 0 12px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#86868b;">Their message</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td style="background:#f5f5f7;border-radius:20px;padding:24px 26px;">
+<p style="margin:0;font-size:17px;line-height:27px;color:#1d1d1f;white-space:pre-line;">{{message}}</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<!-- Details -->
+<tr>
+<td class="px" style="padding:36px 48px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<p style="margin:0 0 4px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#86868b;">Details</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:20px;">
+<tr>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#86868b;width:40%;">Name</td>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#1d1d1f;font-weight:500;" align="right">{{from_name}}</td>
+</tr>
+<tr>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#86868b;">Email</td>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;" align="right"><a href="mailto:{{from_email}}" style="color:#0066cc;">{{from_email}}</a></td>
+</tr>
+<tr>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#86868b;">Company</td>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#1d1d1f;font-weight:500;" align="right">{{company}}</td>
+</tr>
+<tr>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#86868b;">Role / project</td>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#1d1d1f;font-weight:500;" align="right">{{role_or_need}}</td>
+</tr>
+<tr>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#86868b;">Timeline</td>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#1d1d1f;font-weight:500;" align="right">{{timeline}}</td>
+</tr>
+<tr>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#86868b;">Budget / salary</td>
+<td style="padding:14px 0;border-bottom:1px solid #ececf0;color:#1d1d1f;font-weight:500;" align="right">{{budget}}</td>
+</tr>
+<tr>
+<td style="padding:14px 0;color:#86868b;">Prefers</td>
+<td style="padding:14px 0;color:#1d1d1f;font-weight:500;" align="right">{{preferred_contact}}</td>
+</tr>
+</table>
+</td>
+</tr>
+<!-- Quick actions -->
+<tr>
+<td class="px" style="padding:32px 48px 0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td class="stack" width="50%" valign="top" style="padding-right:6px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="background:#eef5ff;border-radius:18px;padding:18px 20px;">
+<p style="margin:0 0 4px;font-size:13px;line-height:18px;color:#0059b3;font-weight:600;">Send your CV</p>
+<a href="https://mokinho.github.io/assets/Muhammad_Faiq_Zharfan_Johari_CV.pdf" style="font-size:15px;line-height:20px;color:#1d1d1f;font-weight:500;">Open CV to share &rsaquo;</a>
+</td>
+</tr></table>
+</td>
+<td class="stack stack-gap" width="50%" valign="top" style="padding-left:6px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="background:#f3effe;border-radius:18px;padding:18px 20px;">
+<p style="margin:0 0 4px;font-size:13px;line-height:18px;color:#5b3fc4;font-weight:600;">Look them up</p>
+<a href="https://www.linkedin.com/search/results/all/?keywords={{from_name}}%20{{company}}" style="font-size:15px;line-height:20px;color:#1d1d1f;font-weight:500;">Search on LinkedIn &rsaquo;</a>
+</td>
+</tr></table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<!-- Footer inside card -->
+<tr>
+<td class="px" style="padding:40px 48px 40px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<p style="margin:0;font-size:13px;line-height:19px;color:#86868b;">Received {{submitted_at}} through the contact form on <a href="https://mokinho.github.io/#contact" style="color:#86868b;text-decoration:underline;">mokinho.github.io</a>. Replying to this email goes straight to {{from_name}}.</p>
+</td>
+</tr>
+</table>
+<!-- Below card -->
+<table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+<tr>
+<td align="center" style="padding:24px 24px 8px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#a1a1a6;">
+Faiq Zharfan &middot; Full-Stack Web Developer &middot; Kuala Lumpur
+</td>
+</tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

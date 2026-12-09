@@ -127,6 +127,18 @@
   var CV = 'assets/Muhammad_Faiq_Zharfan_Johari_CV.pdf';
   var LI = 'https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/';
 
+  /* EmailJS — fills in once the account is set up. Until then the form falls back to the mail app. */
+  var EMAILJS = { publicKey: '', service: '', tplNotify: '', tplReply: '' };
+  var EMAILJS_READY = !!(EMAILJS.publicKey && EMAILJS.service && EMAILJS.tplNotify);
+
+  function sendEmail(templateId, params) {
+    return fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ service_id: EMAILJS.service, template_id: templateId, user_id: EMAILJS.publicKey, template_params: params })
+    }).then(function (r) { if (!r.ok) throw new Error('send failed'); });
+  }
+
   function mail(subject, body) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
   function wa(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
@@ -149,12 +161,12 @@
       { b: 'Connect on LinkedIn', s: 'See my profile and network', end: 'linkedin' }
     ]},
     hireHow: { title: 'How should we talk?', opts: [
-      { b: 'Email', s: 'Subject and message filled in for you', end: 'hireEmail' },
+      { b: 'Email', s: 'A short form — sent straight to my inbox', end: 'hireEmail' },
       { b: 'WhatsApp', s: 'Quick message, filled in for you', end: 'hireWa' }
     ]},
     need: { title: 'What do you need?', opts: Object.keys(needs).map(function (k) { return { b: needs[k].label, go: 'needHow', set: k }; }) },
     needHow: { title: 'How should I get back to you?', opts: [
-      { b: 'Email', s: 'Best for a detailed brief', end: 'needEmail' },
+      { b: 'Email', s: 'A short form — best for a detailed brief', end: 'needEmail' },
       { b: 'WhatsApp', s: 'Best for a quick chat', end: 'needWa' }
     ]},
     browse: { title: 'What would you like to see?', opts: [
@@ -169,11 +181,13 @@
     switch (key) {
       case 'cv': return { h: 'Here’s my full CV.', p: 'Experience, results and selected projects on two pages.', a: [{ t: 'View full CV', href: CV, ext: 1 }, { t: 'Email me', href: mail('Web Developer role', 'Hi Faiq,\n\nI read your CV and would like to talk about a role.\n\nCompany:\nRole:\nBest time to talk:\n\nThanks,\n'), sec: 1 }] };
       case 'linkedin': return { h: 'Let’s connect on LinkedIn.', p: 'Send me a request and a short note.', a: [{ t: 'Open LinkedIn', href: LI, ext: 1 }] };
-      case 'hireEmail':
+      case 'hireEmail': return { form: 'hire' };
+      case 'needEmail': return { form: 'need', need: n };
+      case 'hireEmailApp':
         var hs = 'Interview — Web Developer role';
         return { h: 'Your email is ready.', p: 'It opens in your mail app with everything filled in. Just add your details and send.', subj: hs, a: [{ t: 'Open email', href: mail(hs, 'Hi Faiq,\n\nI came across your portfolio and would like to arrange an interview.\n\nCompany:\nRole:\nPreferred dates and times:\n\nThanks,\n') }, { t: 'View full CV', href: CV, ext: 1, sec: 1 }] };
       case 'hireWa': return { h: 'Your WhatsApp message is ready.', p: 'It opens WhatsApp with a message filled in, ready to send.', a: [{ t: 'Open WhatsApp', href: wa('Hi Faiq, I saw your portfolio and would like to arrange an interview for a web developer role.'), ext: 1 }, { t: 'View full CV', href: CV, ext: 1, sec: 1 }] };
-      case 'needEmail':
+      case 'needEmailApp':
         var ns = 'Project enquiry — ' + n.label;
         return { h: 'Your email is ready.', p: 'It opens in your mail app with the subject and a short brief filled in. Add a few details and send.', subj: ns, a: [{ t: 'Open email', href: mail(ns, 'Hi Faiq,\n\nI’m looking for help with ' + n.short + '.\n\nCompany / current website:\nWhat I need:\nTimeline:\nBudget range:\n\nThanks,\n') }, { t: 'See selected work', href: '#work', sec: 1 }] };
       case 'needWa': return { h: 'Your WhatsApp message is ready.', p: 'It opens WhatsApp with a message filled in, ready to send.', a: [{ t: 'Open WhatsApp', href: wa('Hi Faiq, I found your portfolio. I’m looking for help with ' + n.short + '.'), ext: 1 }, { t: 'See selected work', href: '#work', sec: 1 }] };
@@ -205,8 +219,88 @@
     bindBack();
     if (moveFocus) focusFirst();
   }
+  function field(name, label, opts) {
+    opts = opts || {};
+    var tag = opts.area ? '<textarea name="' + name + '" rows="5"' : '<input name="' + name + '" type="' + (opts.type || 'text') + '"';
+    return '<label class="ff' + (opts.half ? ' ff-half' : '') + '"><span>' + label + (opts.req ? '' : ' <em>optional</em>') + '</span>' + tag +
+      (opts.req ? ' required' : '') + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : '') + (opts.ac ? ' autocomplete="' + opts.ac + '"' : '') +
+      (opts.area ? '></textarea>' : '>') + '</label>';
+  }
+
+  function showForm(kind, n) {
+    var hire = kind === 'hire';
+    box.innerHTML = '<div class="finder-step">' + meta(3) + '<form class="finder-result finder-form" novalidate>' +
+      '<p class="eyebrow">' + (hire ? 'Arrange an interview' : 'Project enquiry · ' + esc(n.label)) + '</p>' +
+      '<h3>' + (hire ? 'Tell me about the role.' : 'Tell me about your project.') + '</h3>' +
+      '<div class="ff-grid">' +
+        field('from_name', 'Your name', { req: 1, half: 1, ac: 'name' }) +
+        field('from_email', 'Email', { req: 1, half: 1, type: 'email', ac: 'email' }) +
+        field('company', hire ? 'Company' : 'Company or website', { half: 1, ac: 'organization' }) +
+        field('role_or_need', hire ? 'Role' : 'What you need', { half: 1, ph: hire ? 'e.g. Full-Stack Developer' : n.label }) +
+        field('timeline', hire ? 'Start date or interview times' : 'Timeline', { half: 1, ph: hire ? 'e.g. Feb 2027 · Tue/Wed PM' : 'e.g. Live by March' }) +
+        field('budget', hire ? 'Salary range' : 'Budget range', { half: 1 }) +
+        field('message', 'Message', { req: 1, area: 1, ph: hire ? 'A few lines about the team and the role.' : 'What you have now and what you want to achieve.' }) +
+        '<input class="ff-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '</div>' +
+      '<p class="ff-error" role="alert" hidden></p>' +
+      '<div class="cta-row"><button class="button" type="submit">Send message</button>' +
+      '<a class="link-chevron ff-app" href="#">Use my mail app instead</a></div>' +
+      '<p class="ff-note">You’ll get a confirmation email straight away. I reply within one working day.</p>' +
+      '</form><p style="margin-top:18px"><button type="button" class="finder-back finder-restart">Start over</button></p></div>';
+
+    var form = box.querySelector('form'), err = form.querySelector('.ff-error'), btn = form.querySelector('button[type=submit]');
+    form.querySelector('.ff-app').addEventListener('click', function (e) { e.preventDefault(); end(hire ? 'hireEmailApp' : 'needEmailApp'); });
+    box.querySelector('.finder-restart').addEventListener('click', function () { trail = []; need = null; show('start', true); });
+    bindBack();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+      if (d.website) return; // spam bot filled the hidden field
+      var bad = !d.from_name ? 'from_name' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.from_email) ? 'from_email' : !d.message ? 'message' : '';
+      if (bad) {
+        err.hidden = false;
+        err.textContent = bad === 'from_email' ? 'Please enter a valid email address.' : 'Please fill in your ' + (bad === 'from_name' ? 'name' : 'message') + '.';
+        form.querySelector('[name=' + bad + ']').focus();
+        return;
+      }
+      err.hidden = true;
+      var type = hire ? 'Interview request' : 'Project enquiry';
+      var params = {
+        enquiry_type: type, enquiry_label: hire ? 'Hiring' : 'Project',
+        from_name: d.from_name, from_email: d.from_email,
+        company: d.company || '—', role_or_need: d.role_or_need || (hire ? '—' : n.label),
+        timeline: d.timeline || '—', budget: d.budget || '—', preferred_contact: 'Email',
+        message: d.message, reply_subject: encodeURIComponent('Re: ' + type),
+        submitted_at: new Date().toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kuala_Lumpur' }) + ' MYT'
+      };
+
+      if (!EMAILJS_READY) { // not configured yet: open the mail app with everything filled in
+        window.location.href = mail(type + ' — ' + d.from_name, d.message + '\n\n' + d.from_name + (d.company ? '\n' + d.company : '') + '\n' + d.from_email);
+        return;
+      }
+
+      btn.disabled = true; btn.textContent = 'Sending…';
+      sendEmail(EMAILJS.tplNotify, params)
+        .then(function () { return EMAILJS.tplReply ? sendEmail(EMAILJS.tplReply, params).catch(function () {}) : null; })
+        .then(function () {
+          box.innerHTML = '<div class="finder-step">' + meta(3) + '<div class="finder-result"><div class="ff-done" aria-hidden="true">✓</div><p class="eyebrow">Message sent</p>' +
+            '<h3>Thanks, ' + esc(d.from_name.split(' ')[0]) + '. It’s in my inbox.</h3><p>A confirmation is on its way to ' + esc(d.from_email) + '. I’ll reply within one working day.</p>' +
+            '<div class="cta-row"><a class="button" href="' + CV + '" target="_blank" rel="noopener noreferrer">View full CV</a><a class="link-chevron" href="#work">See selected work</a></div></div></div>';
+          focusFirst();
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = 'Send message';
+          err.hidden = false;
+          err.innerHTML = 'Something went wrong sending that. <a href="' + mail(type + ' — ' + d.from_name, d.message) + '">Send it from your mail app</a> instead.';
+        });
+    });
+    focusFirst();
+  }
+
   function end(key) {
     var r = result(key, need);
+    if (r.form) { showForm(r.form, r.need || needs.site); return; }
     box.innerHTML = '<div class="finder-step">' + meta(3) + '<div class="finder-result"><p class="eyebrow">Your next step</p><h3>' + r.h + '</h3><p>' + r.p + '</p>' +
       (r.subj ? '<div class="finder-preview"><strong>To:</strong> ' + EMAIL + '<br><strong>Subject:</strong> ' + esc(r.subj) + '</div>' : '') +
       '<div class="cta-row">' + r.a.map(function (a) { return '<a class="' + (a.sec ? 'link-chevron' : 'button') + '" href="' + a.href + '"' + (a.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + a.t + '</a>'; }).join('') +
