@@ -513,3 +513,6 @@ html.pl-skip .preloader { display: none; }
 @media (max-width: 1068px) { .logos { --cols: 4; } }
 @media (max-width: 833px) { .logos { --cols: 3; --gap: 12px; } }
 @media (max-width: 600px) { .logos { --cols: 2; --gap: 12px; } }
+
+/* Small, boxed logos: a touch larger and darker so they read like the rest */
+.logos li.logo-boost img { max-height: 46px; filter: grayscale(1) contrast(1.35) brightness(.8); opacity: .75; }
