@@ -128,7 +128,7 @@
   var LI = 'https://www.linkedin.com/in/muhammadfaiqzharfanjohari1997/';
 
   /* EmailJS — fills in once the account is set up. Until then the form falls back to the mail app. */
-  var EMAILJS = { publicKey: '', service: '', tplNotify: '', tplReply: '' };
+  var EMAILJS = { publicKey: '9nXF9NqovoNzk3zvC', service: 'service_b0xlnci', tplNotify: 'template_kjjmx6l', tplReply: 'template_3nl4kcg' };
   var EMAILJS_READY = !!(EMAILJS.publicKey && EMAILJS.service && EMAILJS.tplNotify);
 
   function sendEmail(templateId, params) {
