@@ -506,3 +506,10 @@ html.pl-skip .preloader { display: none; }
 
 /* Skills: FAIQ badge icons */
 .tile-icon { display: block; width: 72px; height: auto; color: var(--text); margin-bottom: 22px; }
+
+/* Logo wall: flex so an unfilled last row sits centred at every width */
+.logos { --cols: 5; --gap: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.logos li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+@media (max-width: 1068px) { .logos { --cols: 4; } }
+@media (max-width: 833px) { .logos { --cols: 3; --gap: 12px; } }
+@media (max-width: 600px) { .logos { --cols: 2; --gap: 12px; } }
