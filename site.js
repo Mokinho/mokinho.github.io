@@ -366,28 +366,38 @@
       odo.appendChild(col);
     });
   });
-  function roll(odo) {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOLD = 3200, SPIN = 1800;   // ms showing the number, ms for one full spin
+  function place(strip, pos, animate) {
+    var h = strip.firstChild.getBoundingClientRect().height;
+    if (!animate) strip.style.transition = 'none';
+    strip.style.transform = 'translateY(' + (-h * pos) + 'px)';
+    if (!animate) { strip.offsetHeight; strip.style.transition = ''; }
+  }
+  function spin(odo) {
     odo.querySelectorAll('.odo-strip').forEach(function (strip) {
-      var h = strip.firstChild.getBoundingClientRect().height;
-      strip.style.transform = 'translateY(' + (-h * Number(strip.dataset.target)) + 'px)';
+      var d = Number(strip.dataset.target) - 10;
+      place(strip, d, false);            // same digit, one lap earlier: an invisible jump
+      requestAnimationFrame(function () { place(strip, 10 + d, true); });  // full lap back to it
     });
   }
+  function start(odo) {
+    if (odo._loop) return;
+    odo.querySelectorAll('.odo-strip').forEach(function (s) { place(s, Number(s.dataset.target), true); });
+    if (reduce) return;
+    odo._loop = setInterval(function () { if (!document.hidden) spin(odo); }, HOLD + SPIN);
+  }
+  function stop(odo) { clearInterval(odo._loop); odo._loop = null; }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { roll(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.6 });
+      entries.forEach(function (e) { e.isIntersecting ? start(e.target) : stop(e.target); });
+    }, { threshold: 0.5 });
     odos.forEach(function (o) { io.observe(o); });
-  } else { odos.forEach(roll); }
+  } else { odos.forEach(start); }
   // keep digits aligned if the breakpoint changes the digit height
   window.addEventListener('resize', function () {
     odos.forEach(function (o) {
-      o.querySelectorAll('.odo-strip').forEach(function (strip) {
-        if (!strip.style.transform) return;
-        strip.style.transition = 'none';
-        var h = strip.firstChild.getBoundingClientRect().height;
-        strip.style.transform = 'translateY(' + (-h * Number(strip.dataset.target)) + 'px)';
-        strip.offsetHeight; strip.style.transition = '';
-      });
+      o.querySelectorAll('.odo-strip').forEach(function (s) { if (s.style.transform) place(s, Number(s.dataset.target), false); });
     });
   });
 })();
