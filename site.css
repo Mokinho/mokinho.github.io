@@ -536,11 +536,11 @@ html.pl-skip .preloader { display: none; }
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, .3) 52%, rgba(0, 0, 0, .45) 100%);
 }
 .rail > .card figure {
-  aspect-ratio: 5 / 4; background: transparent;
-  -webkit-mask-image: linear-gradient(180deg, #000 46%, rgba(0, 0, 0, .55) 72%, transparent 96%);
-          mask-image: linear-gradient(180deg, #000 46%, rgba(0, 0, 0, .55) 72%, transparent 96%);
+  aspect-ratio: 16 / 10; background: transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, .5) 84%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, .5) 84%, transparent 100%);
 }
-.rail > .card .card-body { position: relative; margin-top: -64px; padding: 0 22px 22px; }
+.rail > .card .card-body { position: relative; margin-top: -14px; padding: 0 22px 22px; }
 .rail > .card h3 { color: #fff; font-size: 1.3125rem; letter-spacing: -.01em; margin-bottom: 8px; text-shadow: 0 1px 14px rgba(0, 0, 0, .4); }
 .rail > .card .card-body > p { color: rgba(255, 255, 255, .78); font-size: .875rem; line-height: 1.45; margin-bottom: 14px; }
 .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0; list-style: none; }
