@@ -336,3 +336,58 @@
     update();
   });
 })();
+
+/* Milestone counters: each digit rolls into place the first time the card is seen */
+(function () {
+  var odos = document.querySelectorAll('.odo[data-value]');
+  if (!odos.length) return;
+  var SLOTS = 3;
+  odos.forEach(function (odo) {
+    var chars = String(odo.getAttribute('data-value')).split('');
+    while (chars.length < SLOTS) chars.unshift('');
+    chars.forEach(function (ch, i) {
+      var col = document.createElement('div');
+      col.className = 'odo-col';
+      if (/[0-9]/.test(ch)) {
+        var strip = document.createElement('div');
+        strip.className = 'odo-strip';
+        // two laps of 0-9 so every digit gets a proper roll
+        for (var n = 0; n < 20; n++) {
+          var s = document.createElement('span'); s.textContent = n % 10; strip.appendChild(s);
+        }
+        strip.dataset.target = 10 + Number(ch);
+        strip.style.transitionDelay = (i * 0.12) + 's';
+        col.appendChild(strip);
+      } else if (ch) {
+        var st = document.createElement('span'); st.className = 'odo-static'; st.textContent = ch; col.appendChild(st);
+      } else {
+        var d = document.createElement('span'); d.className = 'odo-dash'; col.appendChild(d);
+      }
+      odo.appendChild(col);
+    });
+  });
+  function roll(odo) {
+    odo.querySelectorAll('.odo-strip').forEach(function (strip) {
+      var h = strip.firstChild.getBoundingClientRect().height;
+      strip.style.transform = 'translateY(' + (-h * Number(strip.dataset.target)) + 'px)';
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { roll(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    odos.forEach(function (o) { io.observe(o); });
+  } else { odos.forEach(roll); }
+  // keep digits aligned if the breakpoint changes the digit height
+  window.addEventListener('resize', function () {
+    odos.forEach(function (o) {
+      o.querySelectorAll('.odo-strip').forEach(function (strip) {
+        if (!strip.style.transform) return;
+        strip.style.transition = 'none';
+        var h = strip.firstChild.getBoundingClientRect().height;
+        strip.style.transform = 'translateY(' + (-h * Number(strip.dataset.target)) + 'px)';
+        strip.offsetHeight; strip.style.transition = '';
+      });
+    });
+  });
+})();
