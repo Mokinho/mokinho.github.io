@@ -339,7 +339,9 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 833px) {
   .feature { grid-template-columns: 1fr; }
   .feature-copy { padding: 36px 28px; }
-  .feature-media { min-height: 0; aspect-ratio: 4 / 5; }
+  .feature-media { min-height: 0; }
+  /* Plain in-flow image on phones: iOS Safari can skip lazy, absolutely positioned images */
+  .feature-media img { position: static; display: block; height: auto; aspect-ratio: 4 / 5; }
 }
 
 /* ---------- Preloader: logo wipe-in, then fly through the white badge ---------- */
