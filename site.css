@@ -608,4 +608,4 @@ html.pl-skip .preloader { display: none; }
 @media (prefers-reduced-motion: reduce) { .odo-strip { transition: none; } }
 
 /* Yokohama photo is wider than the frame: keep the laptop in view, let the left hand crop */
-.feature-media.media-contain img { object-position: 50% 100%; }
+.feature-media.media-contain img { object-position: 80% 100%; }
