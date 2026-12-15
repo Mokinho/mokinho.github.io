@@ -37,6 +37,12 @@
     else { logo.addEventListener('load', play); logo.addEventListener('error', finish); setTimeout(function () { if (!play.done) { play.done = true; finish(); } }, 4000); }
   }
 
+  // Stagger: number the items in each list so they flow in one after another
+  document.querySelectorAll('.milestones, .timeline, .rail').forEach(function (list) {
+    var n = 0;
+    Array.prototype.forEach.call(list.children, function (el) { el.style.setProperty('--i', Math.min(n++, 6)); });
+  });
+
   // Fade sections in as they enter the viewport
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -224,7 +230,7 @@
     var tag = opts.area ? '<textarea name="' + name + '" rows="5"' : '<input name="' + name + '" type="' + (opts.type || 'text') + '"';
     return '<label class="ff' + (opts.half ? ' ff-half' : '') + '"><span>' + label + (opts.req ? '' : ' <em>optional</em>') + '</span>' + tag +
       (opts.req ? ' required' : '') + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : '') + (opts.ac ? ' autocomplete="' + opts.ac + '"' : '') +
-      (opts.area ? '></textarea>' : '>') + '</label>';
+      (opts.area ? '></textarea>' : '>') + (opts.req ? '<span class="ff-hint" aria-live="polite"></span>' : '') + '</label>';
   }
 
   function showForm(kind, n) {
@@ -249,6 +255,39 @@
       '</form><p style="margin-top:18px"><button type="button" class="finder-back finder-restart">Start over</button></p></div>';
 
     var form = box.querySelector('form'), err = form.querySelector('.ff-error'), btn = form.querySelector('button[type=submit]');
+    var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Morph the button between states, animating its width so it never jumps
+    var morph = function (label, state) {
+      var w0 = btn.getBoundingClientRect().width;
+      btn.classList.remove('is-sending', 'is-sent');
+      if (state) btn.classList.add(state);
+      btn.textContent = label;
+      var w1 = btn.getBoundingClientRect().width;
+      if (!reduceMo && btn.animate && Math.abs(w1 - w0) > 1) btn.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    };
+    // Real-time feedback: each required field checks itself once it has been touched
+    var rules = {
+      from_name: function (v) { return v ? '' : 'Please add your name.'; },
+      from_email: function (v) { return !v ? 'Please add your email.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email doesn’t look complete yet.'; },
+      message: function (v) { return v ? '' : 'Please add a short message.'; }
+    };
+    var check = function (el) {
+      var msg = rules[el.name](el.value.trim()), wrap = el.closest('.ff');
+      wrap.classList.toggle('is-ok', !msg);
+      wrap.classList.toggle('is-bad', !!msg);
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      wrap.querySelector('.ff-hint').textContent = msg;
+      return !msg;
+    };
+    Object.keys(rules).forEach(function (name) {
+      var el = form.querySelector('[name=' + name + ']');
+      el.addEventListener('blur', function () { if (el.value.trim() || el.dataset.touched) { el.dataset.touched = 1; check(el); } });
+      el.addEventListener('input', function () {
+        if (el.dataset.touched) check(el);
+        else if (rules[name](el.value.trim()) === '') { el.closest('.ff').classList.add('is-ok'); }
+        else { el.closest('.ff').classList.remove('is-ok'); }
+      });
+    });
     form.querySelector('.ff-app').addEventListener('click', function (e) { e.preventDefault(); end(hire ? 'hireEmailApp' : 'needEmailApp'); });
     box.querySelector('.finder-restart').addEventListener('click', function () { trail = []; need = null; show('start', true); });
     bindBack();
@@ -257,6 +296,7 @@
       e.preventDefault();
       var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
       if (d.website) return; // spam bot filled the hidden field
+      Object.keys(rules).forEach(function (name) { var el = form.querySelector('[name=' + name + ']'); el.dataset.touched = 1; check(el); });
       var bad = !d.from_name ? 'from_name' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.from_email) ? 'from_email' : !d.message ? 'message' : '';
       if (bad) {
         err.hidden = false;
@@ -280,9 +320,13 @@
         return;
       }
 
-      btn.disabled = true; btn.textContent = 'Sending…';
+      btn.disabled = true; morph('Sending…', 'is-sending');
       sendEmail(EMAILJS.tplNotify, params)
         .then(function () { return EMAILJS.tplReply ? sendEmail(EMAILJS.tplReply, params).catch(function () {}) : null; })
+        .then(function () {
+          morph('Sent', 'is-sent');
+          return new Promise(function (r) { setTimeout(r, reduceMo ? 0 : 700); });
+        })
         .then(function () {
           box.innerHTML = '<div class="finder-step">' + meta(3) + '<div class="finder-result"><div class="ff-done" aria-hidden="true">✓</div><p class="eyebrow">Message sent</p>' +
             '<h3>Thanks, ' + esc(d.from_name.split(' ')[0]) + '. It’s in my inbox.</h3><p>A confirmation is on its way to ' + esc(d.from_email) + '. I’ll reply within one working day.</p>' +
@@ -290,7 +334,7 @@
           focusFirst();
         })
         .catch(function () {
-          btn.disabled = false; btn.textContent = 'Send message';
+          btn.disabled = false; morph('Send message');
           err.hidden = false;
           err.innerHTML = 'Something went wrong sending that. <a href="' + mail(type + ' — ' + d.from_name, d.message) + '">Send it from your mail app</a> instead.';
         });
