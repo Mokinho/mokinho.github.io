@@ -829,3 +829,7 @@ html[data-theme="dark"] .wm-item.is-active .wm-icon { background: color-mix(in o
 @media (prefers-reduced-motion: reduce) { .wm.open .wm-item { animation: none; } .wm-scroll { scroll-behavior: auto; } }
 html.wm-open .globalnav { background: #f5f5f7; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
 html.wm-open[data-theme="dark"] .globalnav { background: #0a0a0c; }
+/* Dark mode fixes: mobile logo strip and skills badges */
+html[data-theme="dark"] .lm-track img { filter: brightness(0) invert(1); opacity: .6; }
+html[data-theme="dark"] .lm-track li.logo-color img { filter: grayscale(1) invert(1) contrast(1.2); opacity: .7; }
+html[data-theme="dark"] .tile-icon { color: #3a3a3c; }
