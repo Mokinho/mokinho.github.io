@@ -802,7 +802,7 @@ html[data-theme="dark"] .pv-dark { display: block; }
 }
 .wm-arc { position: absolute; top: 50%; right: calc(var(--wm-arc-x, 64px) - var(--wm-r, 720px) * 2); width: calc(var(--wm-r, 720px) * 2); height: calc(var(--wm-r, 720px) * 2); margin-top: calc(var(--wm-r, 720px) * -1); border-radius: 50%; border: 1.5px solid rgba(0, 0, 0, .12); pointer-events: none; }
 .wm-knob { position: absolute; top: 50%; right: calc(var(--wm-arc-x, 64px) - 28px); width: 56px; height: 20px; margin-top: -10px; border-radius: 10px; background: #3a3a3c; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); pointer-events: none; }
-.wm-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; padding-block: calc(50% - 48px); }
+.wm-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; padding-block: calc((100vh - var(--nav-h)) / 2 - 48px); padding-block: calc((100dvh - var(--nav-h)) / 2 - 48px); }
 .wm-scroll::-webkit-scrollbar { display: none; }
 .wm-list { list-style: none; margin: 0; padding: 0; }
 .wm-item { height: 96px; scroll-snap-align: center; display: flex; align-items: center; justify-content: flex-end; padding-right: calc(var(--wm-arc-x, 64px) + 44px); }
