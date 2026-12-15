@@ -846,3 +846,4 @@ html[data-theme="dark"] .burst-i { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7
 .tiles .tile { transition-property: opacity, transform, filter; }
 .tiles.has-burst-active .tile:not(.is-burst) { opacity: .28; filter: blur(3px) saturate(.6); transition: opacity .35s var(--ease-out), filter .35s var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .tiles.has-burst-active .tile:not(.is-burst) { filter: none; } }
+#skills { overflow-x: clip; }

@@ -189,7 +189,7 @@
           var push = 56 + rnd(ti * 7 + i * 5) * 120;
           var x = Math.cos(a) * (w / 2 + push), y = Math.sin(a) * (h / 2 + push * .75);
           var ax = r.left + w / 2 + x;                               // keep icons on screen
-          if (ax < 44) x += 44 - ax; if (ax > innerWidth - 44) x -= ax - (innerWidth - 44);
+          var edge = 56; if (ax < edge) x += edge - ax; if (ax > document.documentElement.clientWidth - edge) x -= ax - (document.documentElement.clientWidth - edge);
           el.style.setProperty('--x', x.toFixed(0) + 'px');
           el.style.setProperty('--y', y.toFixed(0) + 'px');
           el.style.setProperty('--s', (1.12 - depth * .42).toFixed(2));
