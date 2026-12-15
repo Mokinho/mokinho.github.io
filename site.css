@@ -789,3 +789,43 @@ html.pd-open { overflow: hidden; }
 .pv-dark { display: none; }
 html[data-theme="dark"] .hero-portrait img:not(.pv-dark), html[data-theme="dark"] .about-photo img:not(.pv-dark) { display: none; }
 html[data-theme="dark"] .pv-dark { display: block; }
+
+/* ---------- Mobile menu: curved scroll wheel ---------- */
+.wm { display: none; }
+@media (max-width: 1068px) {
+  .gn-links { display: none !important; }
+  .wm { display: block; position: fixed; inset: var(--nav-h) 0 0 0; z-index: 90; overflow: hidden;
+    background: #f5f5f7;
+    opacity: 0; visibility: hidden; transition: opacity var(--dur-fast) var(--ease-in), visibility 0s linear var(--dur-fast); }
+  .wm.open { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease-out), visibility 0s; }
+  html.wm-open { overflow: hidden; }
+}
+.wm-arc { position: absolute; top: 50%; right: calc(var(--wm-arc-x, 64px) - var(--wm-r, 720px) * 2); width: calc(var(--wm-r, 720px) * 2); height: calc(var(--wm-r, 720px) * 2); margin-top: calc(var(--wm-r, 720px) * -1); border-radius: 50%; border: 1.5px solid rgba(0, 0, 0, .12); pointer-events: none; }
+.wm-knob { position: absolute; top: 50%; right: calc(var(--wm-arc-x, 64px) - 28px); width: 56px; height: 20px; margin-top: -10px; border-radius: 10px; background: #3a3a3c; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); pointer-events: none; }
+.wm-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; padding-block: calc(50% - 48px); }
+.wm-scroll::-webkit-scrollbar { display: none; }
+.wm-list { list-style: none; margin: 0; padding: 0; }
+.wm-item { height: 96px; scroll-snap-align: center; display: flex; align-items: center; justify-content: flex-end; padding-right: calc(var(--wm-arc-x, 64px) + 44px); }
+.wm-link { display: flex; align-items: center; gap: 20px; color: var(--text-2); text-decoration: none; transform-origin: right center; will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
+.wm-link:hover { text-decoration: none; }
+.wm-label { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; padding: 6px 14px; border-radius: 980px; border: 1px solid transparent; transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out); }
+.wm-icon { display: grid; place-items: center; width: 92px; height: 68px; border-radius: 34px; background: rgba(0, 0, 0, .05); color: var(--c); border: 1.5px solid transparent; transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+.wm-icon svg { width: 26px; height: 26px; }
+.wm-item.is-active .wm-label { color: var(--text); background: rgba(255, 255, 255, .85); border-color: rgba(0, 0, 0, .1); }
+.wm-item.is-active .wm-icon { background: color-mix(in oklab, var(--c) 16%, white); border-color: color-mix(in oklab, var(--c) 70%, white); }
+.wm-link:focus-visible { outline: none; }
+.wm-link:focus-visible .wm-icon { box-shadow: 0 0 0 3px var(--blue); }
+.wm-hint { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: .8125rem; color: var(--text-3); pointer-events: none; }
+/* opening: items slide in from the arc, quick fade out on close */
+@keyframes wm-in { from { opacity: 0; translate: 40px 0; } }
+.wm.open .wm-item { animation: wm-in .45s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 35ms); }
+/* dark mode */
+html[data-theme="dark"] .wm { background: #0a0a0c; }
+html[data-theme="dark"] .wm-arc { border-color: rgba(255, 255, 255, .16); }
+html[data-theme="dark"] .wm-knob { background: #e5e5ea; }
+html[data-theme="dark"] .wm-icon { background: rgba(255, 255, 255, .07); }
+html[data-theme="dark"] .wm-item.is-active .wm-label { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); }
+html[data-theme="dark"] .wm-item.is-active .wm-icon { background: color-mix(in oklab, var(--c) 22%, black); border-color: color-mix(in oklab, var(--c) 70%, black); }
+@media (prefers-reduced-motion: reduce) { .wm.open .wm-item { animation: none; } .wm-scroll { scroll-behavior: auto; } }
+html.wm-open .globalnav { background: #f5f5f7; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
+html.wm-open[data-theme="dark"] .globalnav { background: #0a0a0c; }

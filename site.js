@@ -159,17 +159,89 @@
     pd.addEventListener('click', function (e) { if (e.target === pd) closeCard(); });
   }
 
-  // Mobile menu
+  // Mobile menu: a curved scroll wheel. Items sit on an arc, the centred one is selected.
   var toggle = document.querySelector('.gn-toggle');
   var links = document.getElementById('gn-links');
   if (toggle && links) {
+    var ICONS = {
+      top: ['#0a84ff', '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>'],
+      about: ['#5e5ce6', '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>'],
+      work: ['#ff9f0a', '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/>'],
+      playground: ['#bf5af2', '<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>'],
+      skills: ['#30b158', '<path d="M8.5 8 4.5 12l4 4"/><path d="M15.5 8l4 4-4 4"/><path d="M13.5 5.5l-3 13"/>'],
+      faq: ['#32ade6', '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.7"/><path d="M12 16.2v.1"/>'],
+      contact: ['#ff375f', '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>']
+    };
+    var entries = [{ href: '#top', text: 'Home' }].concat(Array.prototype.map.call(links.querySelectorAll('a'), function (a) { return { href: a.getAttribute('href'), text: a.textContent.trim() }; }));
+    var wm = document.createElement('div');
+    wm.className = 'wm'; wm.id = 'wm'; wm.setAttribute('role', 'dialog'); wm.setAttribute('aria-label', 'Site menu'); wm.hidden = false;
+    wm.innerHTML = '<div class="wm-arc" aria-hidden="true"></div><div class="wm-knob" aria-hidden="true"></div><nav class="wm-scroll" aria-label="Sections"><ul class="wm-list">' +
+      entries.map(function (e, i) {
+        var k = e.href.slice(1), ic = ICONS[k] || ICONS.top;
+        return '<li class="wm-item" style="--n:' + i + '"><a class="wm-link" href="' + e.href + '" style="--c:' + ic[0] + '"><span class="wm-label">' + e.text + '</span><span class="wm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic[1] + '</svg></span></a></li>';
+      }).join('') + '</ul></nav><p class="wm-hint" aria-hidden="true">Scroll to choose · tap to go</p>';
+    document.body.appendChild(wm);
+    toggle.setAttribute('aria-controls', 'wm');
+    var sc = wm.querySelector('.wm-scroll'), items = Array.prototype.slice.call(wm.querySelectorAll('.wm-item')), active = -1, raf = 0;
+    var stillWm = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+    var layout = function () {
+      raf = 0;
+      var R = Math.max(520, sc.clientHeight * .95), mid = sc.scrollTop + sc.clientHeight / 2, best = 0, bestD = 1e9;
+      wm.style.setProperty('--wm-r', R + 'px');
+      items.forEach(function (li, i) {
+        var dy = li.offsetTop + li.offsetHeight / 2 - mid, ady = Math.min(Math.abs(dy), R * .98);
+        var x = R - Math.sqrt(R * R - ady * ady);              // how far the arc curves away from the centre
+        var ang = Math.asin(Math.max(-.98, Math.min(.98, dy / R))) * 57.3;
+        var t = Math.abs(dy) / li.offsetHeight;
+        li.firstChild.style.transform = 'translateX(' + x.toFixed(1) + 'px) rotate(' + (ang * .9).toFixed(2) + 'deg) scale(' + Math.max(.82, 1 - t * .05).toFixed(3) + ')';
+        li.firstChild.style.opacity = Math.max(0, 1 - t * .2).toFixed(3);
+        if (Math.abs(dy) < bestD) { bestD = Math.abs(dy); best = i; }
+      });
+      if (best !== active) {
+        if (items[active]) items[active].classList.remove('is-active');
+        items[best].classList.add('is-active'); active = best;
+      }
+    };
+    var queue = function () { if (!raf) raf = requestAnimationFrame(layout); };
+    sc.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    var centreOn = function (i, smooth) {
+      var li = items[i];
+      sc.scrollTo({ top: li.offsetTop + li.offsetHeight / 2 - sc.clientHeight / 2, behavior: smooth && !stillWm() ? 'smooth' : 'auto' });
+    };
+    var currentSection = function () {
+      var y = innerHeight * .4, pick = 0;
+      entries.forEach(function (e, i) { var el = e.href === '#top' ? null : document.querySelector(e.href); if (el && el.getBoundingClientRect().top < y) pick = i; });
+      return pick;
+    };
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
-      links.classList.toggle('open', open);
+      wm.classList.toggle('open', open);
+      doc.classList.toggle('wm-open', open);
+      if (open) {
+        var i = currentSection();
+        centreOn(i, false); layout();
+        setTimeout(function () { items[i].firstChild.focus({ preventScroll: true }); }, 50);
+      }
     };
     toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
-    links.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    wm.addEventListener('click', function (e) {
+      var a = e.target.closest('.wm-link'); if (!a) return;
+      e.preventDefault();
+      var i = items.indexOf(a.parentNode), go = function () { setOpen(false); var t = document.querySelector(a.getAttribute('href')); location.hash = a.getAttribute('href'); if (t && a.getAttribute('href') === '#top') scrollTo(0, 0); };
+      if (i === active) { go(); return; }
+      centreOn(i, true);                                   // roll the wheel to it, then go
+      setTimeout(go, stillWm() ? 0 : 380);
+    });
+    wm.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var i = Math.max(0, Math.min(items.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1)));
+        centreOn(i, true); items[i].firstChild.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wm.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+    window.matchMedia('(min-width: 1069px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
   }
 
   // Tab icon: crop the FAIQ wordmark out of the white badge artwork
