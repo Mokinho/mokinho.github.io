@@ -26,6 +26,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/opt/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/opt/apple-touch-icon-180.png">
 <script>try{if(sessionStorage.getItem("pl-seen"))document.documentElement.classList.add("pl-skip")}catch(e){}</script>
+<script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");document.querySelector('meta[name="theme-color"]').content="#000000"}}catch(e){}</script>
 <link rel="preload" as="image" href="assets/opt/brand-icon.webp">
 <link rel="stylesheet" href="site.css?v=20261210l">
 <script src="site.js?v=20261210g" defer></script>
@@ -46,6 +47,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="gn-cta" href="#contact">Let's talk</a>
+    <button class="gn-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <button class="gn-toggle" type="button" aria-expanded="false" aria-controls="gn-links" aria-label="Menu"><span></span><span></span></button>
   </nav>
 </header>

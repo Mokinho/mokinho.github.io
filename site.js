@@ -56,6 +56,109 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  // Dark mode: button in the nav, choice remembered, new theme grows out of the button
+  var themeBtn = document.querySelector('.gn-theme');
+  if (themeBtn) {
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    var syncBtn = function () {
+      var dark = doc.getAttribute('data-theme') === 'dark';
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      if (metaTheme) metaTheme.content = dark ? '#000000' : '#ffffff';
+    };
+    var applyTheme = function (dark) {
+      if (dark) doc.setAttribute('data-theme', 'dark'); else doc.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncBtn();
+    };
+    syncBtn();
+    themeBtn.addEventListener('click', function () {
+      var dark = doc.getAttribute('data-theme') !== 'dark';
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || still) { applyTheme(dark); return; }
+      var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      doc.style.setProperty('--vt-x', x + 'px'); doc.style.setProperty('--vt-y', y + 'px');
+      doc.style.setProperty('--vt-r', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
+      doc.classList.add('vt-theme');
+      var t = document.startViewTransition(function () { applyTheme(dark); });
+      t.finished.finally(function () { doc.classList.remove('vt-theme'); });
+    });
+  }
+
+
+  // Project details: each card opens a panel; the screenshot grows from the card into it
+  var HL = {
+    'UoSM Official Website': ['Published 7 new programme pages on the Drupal site', 'All 18 taught programme pages send applicants straight to the application form'],
+    'UoSM Intake Landing Page': ['Rebuilt as a custom block theme with no page builder', 'Hardened with two-factor login and security monitoring'],
+    'Endona': ['Full rebuild from staging to launch, plus a second redesign', 'Online payments connected through Billplz', 'Moved to the client’s own server with no downtime: 33 of 33 pages matched', 'Page load time cut from 2–4.5 s to 1.5–2.5 s'],
+    'IKAN Glamp': ['Found and fixed the root cause of double bookings', 'Abandoned orders now release their tent automatically within 15 minutes', 'A daily check flags any paid order without a booking'],
+    '21st Century Products': ['Monthly updates since March 2025, with WordPress, theme and plugins kept current', 'Answered a critical PHP vulnerability question in 20 minutes'],
+    'Audio Perfectionist': ['32 plugins and the theme updated in one round', 'Every brand link audited and fixed within 3 hours of the report', 'Closed a bot sign-up route and added reCAPTCHA'],
+    'UA Aerospace': ['Same-day fixes when Cloudflare blocked visitors', 'Weekly maintenance runs with a PDF report each time'],
+    'Yokohama Tyre Malaysia': ['139 indexable tyre-finder filter pages and 113 dealer pages', 'Staging-to-live migration']
+  };
+  var cards = document.querySelectorAll('.rail > .card');
+  if (cards.length && window.HTMLDialogElement) {
+    var pd = document.createElement('dialog');
+    pd.className = 'pd'; pd.setAttribute('aria-labelledby', 'pd-title');
+    pd.innerHTML = '<button class="pd-close" type="button" aria-label="Close">×</button><div class="pd-scroll"><figure><img alt=""></figure><div class="pd-body"><p class="pd-cat"></p><h2 id="pd-title"></h2><p class="pd-desc"></p><ul class="pd-hl"></ul><ul class="pd-tags"></ul><div class="cta-row pd-cta"></div></div></div>';
+    document.body.appendChild(pd);
+    var pdImg = pd.querySelector('figure img'), lastCard = null, still = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+    var vt = function (fn) {
+      if (!document.startViewTransition || still()) { fn(); return null; }
+      doc.classList.add('vt-card');
+      var t = document.startViewTransition(fn);
+      t.finished.finally(function () { doc.classList.remove('vt-card'); });
+      return t;
+    };
+    var openCard = function (card) {
+      lastCard = card;
+      var img = card.querySelector('figure img'), link = card.querySelector('.link-chevron');
+      var group = card.closest('.rail-group'), cat = group && group.querySelector('.rail-title strong');
+      var title = card.querySelector('h3').textContent.trim();
+      pdImg.src = img.currentSrc || img.src; pdImg.alt = img.alt; pdImg.style.objectPosition = img.style.objectPosition || '';
+      pd.querySelector('.pd-cat').textContent = cat ? cat.textContent.replace(/\.$/, '') : '';
+      pd.querySelector('h2').textContent = title;
+      pd.querySelector('.pd-desc').textContent = card.querySelector('.card-body > p').textContent;
+      var hl = HL[title] || [];
+      pd.querySelector('.pd-hl').innerHTML = hl.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      pd.querySelector('.pd-hl').hidden = !hl.length;
+      pd.querySelector('.pd-tags').innerHTML = Array.prototype.map.call(card.querySelectorAll('.card-tags li'), function (li) { return '<li>' + li.textContent + '</li>'; }).join('');
+      pd.querySelector('.pd-cta').innerHTML = link ? '<a class="button" href="' + link.href + '" target="_blank" rel="noopener noreferrer">' + link.textContent.trim() + '</a>' : '';
+      img.style.viewTransitionName = 'pd-img';
+      vt(function () { img.style.viewTransitionName = ''; pdImg.style.viewTransitionName = 'pd-img'; pd.showModal(); doc.classList.add('pd-open'); pd.querySelector('.pd-scroll').scrollTop = 0; });
+      setTimeout(function () { pdImg.style.viewTransitionName = ''; }, 400);
+    };
+    var closeCard = function () {
+      if (!pd.open || pd.classList.contains('is-closing')) return;
+      var img = lastCard && lastCard.querySelector('figure img');
+      var done = function () { pd.classList.remove('is-closing'); pd.close(); doc.classList.remove('pd-open'); if (lastCard) lastCard.querySelector('.card-open').focus({ preventScroll: true }); };
+      var r = img && img.getBoundingClientRect();
+      var onScreen = r && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight;
+      if (document.startViewTransition && !still() && onScreen) {
+        pdImg.style.viewTransitionName = 'pd-img';
+        var t = vt(function () { pdImg.style.viewTransitionName = ''; img.style.viewTransitionName = 'pd-img'; done(); });
+        t.finished.finally(function () { img.style.viewTransitionName = ''; });
+      } else {
+        pd.classList.add('is-closing');
+        setTimeout(done, still() ? 220 : 150);
+      }
+    };
+    cards.forEach(function (card) {
+      var h = card.querySelector('h3');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'card-open'; b.textContent = h.textContent;
+      b.setAttribute('aria-haspopup', 'dialog');
+      h.textContent = ''; h.appendChild(b);
+      var more = document.createElement('span'); more.className = 'card-more'; more.setAttribute('aria-hidden', 'true'); more.textContent = 'View details';
+      var p = card.querySelector('.card-body > p'); if (p) p.after(more);
+      card.addEventListener('click', function (e) { if (e.target.closest('a')) return; openCard(card); });
+    });
+    pd.querySelector('.pd-close').addEventListener('click', closeCard);
+    pd.addEventListener('cancel', function (e) { e.preventDefault(); closeCard(); });
+    pd.addEventListener('click', function (e) { if (e.target === pd) closeCard(); });
+  }
+
   // Mobile menu
   var toggle = document.querySelector('.gn-toggle');
   var links = document.getElementById('gn-links');
