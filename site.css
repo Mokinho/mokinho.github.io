@@ -823,3 +823,27 @@ html.wm-open[data-theme="dark"] .globalnav { background: #0a0a0c; }
 html[data-theme="dark"] .lm-track img { filter: brightness(0) invert(1); opacity: .6; }
 html[data-theme="dark"] .lm-track li.logo-color img { filter: grayscale(1) invert(1) contrast(1.2); opacity: .7; }
 html[data-theme="dark"] .tile-icon { color: #3a3a3c; }
+
+/* ---------- Skills cards: logo burst on hover ---------- */
+.tile.has-burst { position: relative; }
+.tile.is-burst { z-index: 5; }
+.burst { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.burst-i { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center;
+  border-radius: 17px; background: #fff; color: #6e6e73; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .25), 0 0 0 1px rgba(0, 0, 0, .04);
+  opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); filter: blur(0);
+  transition: transform .2s var(--ease-in), opacity .16s var(--ease-in), filter .2s var(--ease-in); }
+.burst-i svg { width: 32px; height: 32px; }
+.tile.is-burst .burst-i { opacity: var(--o); filter: blur(var(--b)); transform: translate(var(--x), var(--y)) scale(var(--s)) rotate(var(--r));
+  transition: transform .65s cubic-bezier(.34, 1.4, .64, 1) var(--d), opacity .3s var(--ease-out) var(--d), filter .4s var(--ease-out) var(--d); }
+.tile.is-burst .burst-i svg { animation: burst-float var(--f) ease-in-out infinite alternate; animation-delay: calc(var(--d) + .6s); }
+@keyframes burst-float { to { translate: 0 -6px; } }
+html[data-theme="dark"] .burst-i { background: #2c2c2e; color: #a1a1a6; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .06); }
+html[data-theme="dark"] .burst-i svg[fill="#000000"], html[data-theme="dark"] .burst-i svg[fill="#181717"], html[data-theme="dark"] .burst-i svg[fill="#191919"] { fill: #f5f5f7; }
+@media (prefers-reduced-motion: reduce) {
+  .burst-i, .tile.is-burst .burst-i { transition: opacity .2s linear; }
+  .burst-i { transform: translate(var(--x), var(--y)) scale(var(--s)); }
+  .tile.is-burst .burst-i svg { animation: none; }
+}
+.tiles .tile { transition-property: opacity, transform, filter; }
+.tiles.has-burst-active .tile:not(.is-burst) { opacity: .28; filter: blur(3px) saturate(.6); transition: opacity .35s var(--ease-out), filter .35s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .tiles.has-burst-active .tile:not(.is-burst) { filter: none; } }
