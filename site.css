@@ -847,3 +847,17 @@ html[data-theme="dark"] .burst-i { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7
 .tiles.has-burst-active .tile:not(.is-burst) { opacity: .28; filter: blur(3px) saturate(.6); transition: opacity .35s var(--ease-out), filter .35s var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .tiles.has-burst-active .tile:not(.is-burst) { filter: none; } }
 #skills { overflow-x: clip; }
+
+/* Side-by-side app cards with a "Read more" */
+.apps { margin-bottom: 24px; }
+.tile-app .tags { margin: 12px 0 8px; }
+.tile-app .more { width: 100%; }
+.tile-app .more summary { display: inline-block; margin: 0 0 12px; font-weight: 500; }
+.tile-app .more summary::after { content: none; }
+.tile-app .more summary .more-close, .tile-app .more[open] summary .more-open { display: none; }
+.tile-app .more[open] summary .more-close { display: inline; }
+.tile-app .more summary::before { content: "+"; display: inline-block; width: 1em; }
+.tile-app .more[open] summary::before { content: "−"; }
+.tile-app .case-points { margin: 0 0 16px; }
+.tile-app .link-list { margin-top: auto; }
+.tile-app figure img { object-position: center 45%; }

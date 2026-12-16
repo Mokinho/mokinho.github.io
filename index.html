@@ -28,8 +28,8 @@
 <script>try{if(sessionStorage.getItem("pl-seen"))document.documentElement.classList.add("pl-skip")}catch(e){}</script>
 <script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");document.querySelector('meta[name="theme-color"]').content="#000000"}}catch(e){}</script>
 <link rel="preload" as="image" href="assets/opt/brand-icon.webp">
-<link rel="stylesheet" href="site.css?v=swc1">
-<script src="site.js?v=swc1" defer></script>
+<link rel="stylesheet" href="site.css?v=swc2">
+<script src="site.js?v=swc2" defer></script>
 </head>
 <body>
 <div class="preloader" id="preloader" aria-hidden="true"><img class="pl-logo" src="assets/opt/brand-icon.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="sync"></div>
@@ -286,33 +286,39 @@
       <p class="eyebrow center reveal">Personal projects</p>
       <h2 class="headline-section reveal">Built for fun, built to ship.</h2>
       <p class="section-lead reveal">Two full-stack monitoring apps — one in .NET, Python and Node.js, one in Laravel and React — plus two interactive versions of this portfolio built from scratch with plain JavaScript.</p>
-      <article class="feature reveal" style="margin-bottom:24px">
-        <div class="feature-copy">
+      <div class="tiles tiles-2 apps">
+        <article class="tile tile-play tile-app reveal">
+          <figure><img src="assets/opt/sitewatch-cloud-wide.webp?v=20261216" alt="SiteWatch Cloud dashboard on a laptop and a site's health checks on a phone" loading="lazy" decoding="async"></figure>
           <p class="tile-eyebrow">Live full-stack app · .NET 8 · Python · Node.js · 2026</p>
           <h3>SiteWatch Cloud</h3>
-          <dl class="case-points">
-            <div><dt>What it is</dt><dd>Website monitoring with ten health checks per site: uptime, page content (error pages, spam injection, bot challenges), speed broken down by DNS, connect, TLS and server time, SSL, domain expiry, DNS and IP changes, search visibility, security headers graded A–F, exposed files like <code>.env</code>, and email security (SPF, DMARC, DKIM).</dd></div>
-            <div><dt>How it's built</dt><dd>A C# / ASP.NET Core 8 API with EF Core, PostgreSQL and JWT auth; a Python checker with plug-in checks on a GitHub Actions schedule; a Node.js + TypeScript notifier for Telegram and email alerts; a React + TypeScript dashboard. Events travel by signed webhook, Amazon SQS or Azure Queue Storage — all three tested end to end in CI with Docker Compose, LocalStack and Azurite.</dd></div>
-            <div><dt>Cloud</dt><dd>Live for free on Render, Neon and GitHub Pages; AWS (ECS Fargate, SQS, Secrets Manager) and Azure (Container Apps, Storage Queues) described as code with CDK and Bicep, tested and compiled in CI.</dd></div>
-          </dl>
-          <p class="tags">C# · .NET 8 · ASP.NET Core · EF Core · Python · Node.js · TypeScript · React · PostgreSQL · Docker · AWS CDK · Azure Bicep · GitHub Actions</p>
+          <p>Website monitoring with ten health checks per site — uptime, SSL, domain expiry, DNS and IP changes, security headers, exposed files, SEO and email security — and Telegram or email alerts.</p>
+          <p class="tags">C# · .NET 8 · Python · Node.js · TypeScript · React · PostgreSQL · Docker · AWS · Azure</p>
+          <details class="more">
+            <summary><span class="more-open">Read more</span><span class="more-close">Show less</span></summary>
+            <dl class="case-points">
+              <div><dt>How it's built</dt><dd>A C# / ASP.NET Core 8 API with EF Core, PostgreSQL and JWT auth; a Python checker with plug-in checks on a GitHub Actions schedule; a Node.js + TypeScript notifier; a React + TypeScript dashboard.</dd></div>
+              <div><dt>Event-driven</dt><dd>Alerts travel by signed webhook, Amazon SQS or Azure Queue Storage — all three tested end to end in CI with Docker Compose, LocalStack and Azurite.</dd></div>
+              <div><dt>Cloud</dt><dd>Live for free on Render, Neon and GitHub Pages. AWS (ECS Fargate, SQS, Secrets Manager) and Azure (Container Apps, Storage Queues) described as code with CDK and Bicep, tested and compiled in CI.</dd></div>
+            </dl>
+          </details>
           <p class="link-list"><a class="link-chevron" href="https://mokinho.github.io/sitewatch-cloud/" target="_blank" rel="noopener noreferrer">Open the app</a><a class="link-chevron" href="https://github.com/Mokinho/sitewatch-cloud" target="_blank" rel="noopener noreferrer">View the code</a></p>
-        </div>
-        <figure class="feature-media"><img src="assets/opt/sitewatch-cloud.webp?v=20261216" alt="SiteWatch Cloud dashboard with availability and risk tiles, and a phone showing a site's ten health checks" loading="lazy" decoding="async"></figure>
-      </article>
-      <article class="feature reveal" style="margin-bottom:24px">
-        <div class="feature-copy">
+        </article>
+        <article class="tile tile-play tile-app reveal">
+          <figure><img src="assets/opt/sitewatch-wide.webp?v=20261216" alt="SiteWatch dashboard showing site status, uptime, response times and SSL expiry" loading="lazy" decoding="async"></figure>
           <p class="tile-eyebrow">Live full-stack app · Laravel · React · 2026</p>
           <h3>SiteWatch</h3>
-          <dl class="case-points">
-            <div><dt>What it is</dt><dd>A website monitoring app: it checks each site on a schedule, records uptime and response time, reads SSL expiry and DNS records, and emails an alert the moment a site goes down and again when it recovers.</dd></div>
-            <div><dt>How it's built</dt><dd>Laravel API with Sanctum token auth, email verification, queued checks and mail alerts; a React + TypeScript dashboard with response-time charts. Deployed as a live app — Docker on Render, PostgreSQL on Neon, alerts via Brevo, checks scheduled by GitHub Actions — and covered by PHPUnit and Vitest tests in CI.</dd></div>
-          </dl>
+          <p>A monitoring app that checks each site on a schedule, records uptime and response time, reads SSL expiry and DNS records, and emails an alert when a site goes down and when it recovers.</p>
           <p class="tags">Laravel · PHP · React · TypeScript · PostgreSQL · Docker · GitHub Actions</p>
+          <details class="more">
+            <summary><span class="more-open">Read more</span><span class="more-close">Show less</span></summary>
+            <dl class="case-points">
+              <div><dt>How it's built</dt><dd>Laravel API with Sanctum token auth, email verification, queued checks and mail alerts; a React + TypeScript dashboard with response-time charts.</dd></div>
+              <div><dt>Deployed</dt><dd>Docker on Render, PostgreSQL on Neon, alerts via Brevo, checks scheduled by GitHub Actions — covered by PHPUnit and Vitest tests in CI.</dd></div>
+            </dl>
+          </details>
           <p class="link-list"><a class="link-chevron" href="https://mokinho.github.io/sitewatch/" target="_blank" rel="noopener noreferrer">Sign up free</a><a class="link-chevron" href="https://github.com/Mokinho/sitewatch" target="_blank" rel="noopener noreferrer">View the code</a></p>
-        </div>
-        <figure class="feature-media"><img src="assets/opt/sitewatch.webp?v=20261208c" alt="SiteWatch dashboard showing site status, uptime, response times and SSL expiry" decoding="async"></figure>
-      </article>
+        </article>
+      </div>
       <div class="tiles tiles-2">
         <article class="tile tile-play reveal">
           <figure><img src="assets/opt/drive-thru.webp?v=20261202" alt="3D toy car driving past Kedai Kopi and Rumah Faiq" loading="lazy"></figure>
