@@ -30,7 +30,7 @@
 <script>try{if(sessionStorage.getItem("pl-seen"))document.documentElement.classList.add("pl-skip")}catch(e){}</script>
 <script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");document.querySelector('meta[name="theme-color"]').content="#000000"}}catch(e){}</script>
 <link rel="preload" as="image" href="assets/opt/brand-icon.webp">
-<link rel="stylesheet" href="site.css?v=sec1">
+<link rel="stylesheet" href="site.css?v=hero1">
 <script src="site.js?v=sec1" defer></script>
 </head>
 <body>
@@ -58,17 +58,46 @@
 
   <!-- HERO -->
   <section class="hero" id="top">
-    <p class="eyebrow">Full-Stack Web Developer · Web Operations</p>
-    <h1 class="headline-hero">Fast. Secure.<br>Built to grow.</h1>
+    <p class="hero-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h3l2-5 3 10 2-5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Full-Stack Web Developer · Web Operations</p>
+    <h1 class="headline-hero">Fast. Secure.<br><span class="hero-accent">Built to <em>grow.</em></span></h1>
     <p class="hero-sub">I build, ship and run websites and web apps — from first commit to production and page-one rankings.</p>
     <div class="cta-row">
-      <a class="button" href="#work">View work</a>
-      <a class="link-chevron" href="#contact">Let's talk</a>
+      <a class="button button-arrow" href="#work">View work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="button button-outline" href="#contact">Let's talk</a>
     </div>
     <figure class="hero-portrait" aria-hidden="false">
       <img src="assets/opt/hero-photo.webp" alt="Faiq smiling in a cream knit polo sweater" width="742" height="742" fetchpriority="high">
       <span class="hero-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <p class="hero-trust">6+ years · 40+ sites live · Trusted by teams across Malaysia &amp; Singapore</p>
+      <div class="hero-float" aria-hidden="true">
+        <div class="hf hf-window">
+          <div class="hf-bar"><i></i><i></i><i></i><span>SiteWatch</span></div>
+          <ul class="hf-uptime">
+            <li><b></b>mokinho.github.io<em>Up</em></li>
+            <li><b></b>sterrific.com.my<em>Up</em></li>
+            <li><b></b>yokohamatyre.com.my<em>Up</em></li>
+          </ul>
+          <p class="hf-uptime-foot">All systems up · checked 2 min ago</p>
+        </div>
+        <div class="hf hf-code">
+          <div class="hf-bar"><i></i><i></i><i></i></div>
+          <pre><code><span class="k">const</span> <span class="v">site</span> = <span class="f">deploy</span>({
+  fast: <span class="b">true</span>,
+  secure: <span class="b">true</span>
+});</code></pre>
+        </div>
+        <div class="hf hf-ring">
+          <div><p class="hf-label">Load time</p><p class="hf-big">35%</p><p class="hf-note">faster across <b>40+ sites</b></p></div>
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="track"/><circle cx="22" cy="22" r="18" class="fill"/></svg>
+        </div>
+        <div class="hf hf-growth">
+          <p class="hf-big">38×</p><p class="hf-label">Organic sessions</p>
+          <svg viewBox="0 0 120 36" preserveAspectRatio="none"><path d="M2 32 C14 30 18 27 28 28 S44 22 52 24 S66 15 76 18 S92 9 100 11 S112 4 118 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="118" cy="3" r="2.6" fill="currentColor"/></svg>
+        </div>
+        <ul class="hf-chips">
+          <li>PHP</li><li>React</li><li>TypeScript</li><li>C# / .NET</li><li>Cloudflare</li>
+        </ul>
+      </div>
+      <p class="hero-trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.4 4.8.5-3.6 3.3 1 4.7L8 11.7l-4.2 2.4 1-4.7L1.2 6.1 6 5.6z" fill="currentColor"/></svg>6+ years · 40+ sites live · Trusted by teams across Malaysia &amp; Singapore</p>
     </figure>
   </section>
 
