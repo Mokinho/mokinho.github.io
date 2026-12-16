@@ -860,4 +860,4 @@ html[data-theme="dark"] .burst-i { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7
 .tile-app .more[open] summary::before { content: "−"; }
 .tile-app .case-points { margin: 0 0 16px; }
 .tile-app .link-list { margin-top: auto; }
-.tile-app figure img { object-position: center 45%; }
+.tile-app figure img { aspect-ratio: 1 / 1; object-position: center; }
