@@ -997,3 +997,28 @@ html[data-theme="dark"] .hero-badge { border: 0; background: none; color: var(--
 /* Header "Let's talk": outlined pill that fills blue on hover */
 .gn-cta { transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
 .gn-cta:hover, html[data-theme="dark"] .gn-cta:hover { background: var(--blue); color: #fff; box-shadow: inset 0 0 0 1px var(--blue); }
+
+/* Trust line: one row, no icon */
+.hero-portrait .hero-trust { white-space: nowrap; }
+/* Mobile header: logo left, the three controls grouped on the right */
+@media (max-width: 1068px) {
+  .gn-inner { gap: 6px; }
+  .gn-cta { margin-left: auto; }
+  .gn-theme { margin: 0; }
+  .gn-toggle { margin: 0 -8px 0 0; }
+}
+/* Mobile hero: small cards on the sweater, clear of the face */
+@media (max-width: 833px) {
+  .hf-chips { display: none; }
+  .hf-ring { left: 10%; right: auto; top: auto; bottom: 21%; padding: 8px 10px; gap: 8px; }
+  .hf-ring svg { width: 32px; height: 32px; }
+  .hf-ring .hf-big { font-size: 1rem; }
+  .hf-ring .hf-note { display: none; }
+  .hf-code { left: auto; right: 10%; top: auto; bottom: 21%; }
+  .hf-code .hf-bar { padding: 6px 9px; }
+  .hf-code .hf-bar i { width: 6px; height: 6px; }
+  .hf-code pre { font-size: .625rem; padding: 7px 10px 9px; }
+  .hero-portrait .hero-trust { font-size: .75rem; max-width: none; }
+  .ht-long { display: none; }
+}
+@media (max-width: 833px) { .hf-ring, .hf-code { bottom: 15%; } .hf-ring { left: 8%; } .hf-code { right: 8%; } }
