@@ -1,3 +1,5 @@
+/* Clickjacking guard: GitHub Pages can't send frame-ancestors, so refuse to run inside someone else's frame. */
+if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
 (function () {
   var doc = document.documentElement;
   doc.classList.add('js');
