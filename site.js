@@ -672,3 +672,13 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     });
   });
 })();
+
+/* Header: switch to the floating glass pill once the page has scrolled */
+(function () {
+  var nav = document.querySelector('.globalnav');
+  if (!nav) return;
+  var ticking = false;
+  function update() { nav.classList.toggle('is-scrolled', window.scrollY > 12); ticking = false; }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
