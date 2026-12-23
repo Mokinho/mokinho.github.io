@@ -1,0 +1,12 @@
+# Security headers for Cloudflare Pages (GitHub Pages ignores this file).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-IwTW5YB8aewAG73nquJo5aZNJdJtmKsmeoNN1rsuoWo=' 'sha256-moB+1Y378ClQyVw6jyLAEZMz4tpu2+r1DJekhyspBpo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=604800
