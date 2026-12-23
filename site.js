@@ -1,5 +1,6 @@
-/* The portfolio moved to Cloudflare Pages (which can send security headers); send old github.io visitors there. */
-if (location.hostname === 'mokinho.github.io' && /^\/(index\.html)?$/.test(location.pathname)) { location.replace('https://mokinho.pages.dev/' + location.search + location.hash); }
+/* The portfolio lives at faiqzharfan.my; send visitors from the old addresses there. */
+(function () { var h = location.hostname, home = 'https://faiqzharfan.my';
+  if ((h === 'mokinho.github.io' && /^\/(index\.html)?$/.test(location.pathname)) || h === 'mokinho.pages.dev' || h === 'www.faiqzharfan.my') { location.replace(home + (h === 'mokinho.github.io' ? '/' : location.pathname) + location.search + location.hash); } })();
 /* Clickjacking guard (backup to the X-Frame-Options / frame-ancestors headers). */
 if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
 (function () {
