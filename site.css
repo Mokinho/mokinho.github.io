@@ -1048,3 +1048,42 @@ html.wm-open .globalnav.is-scrolled .gn-inner { width: min(100% - 44px, 1024px);
   html[data-theme="dark"] .globalnav.is-scrolled .gn-inner { background: #1d1d1f; }
 }
 @media (prefers-reduced-motion: reduce) { .globalnav, .gn-inner { transition: none; } }
+
+
+/* ---- Back-to-top keycap: blue base, frosted glass cap, up arrow ---- */
+.to-top {
+  position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 60; width: 64px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer;
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .9, .3, 1.2);
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top[hidden] { display: block; visibility: hidden; }
+.to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+.tt-key { position: absolute; inset: 0; display: block; transform: rotate(-8deg); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2); animation: tt-float 4s ease-in-out infinite; }
+.tt-base {
+  position: absolute; left: 2px; right: 2px; top: 10px; bottom: 0; border-radius: 18px;
+  background: linear-gradient(160deg, #3f9bff 0%, #1677ff 45%, #0a5ce6 100%);
+  box-shadow: inset 0 -5px 8px rgba(0, 40, 120, .35), inset 0 2px 3px rgba(255, 255, 255, .35), 0 12px 24px -8px rgba(10, 92, 230, .55), 0 4px 10px rgba(10, 60, 150, .18);
+}
+.tt-cap {
+  position: absolute; left: 7px; right: 7px; top: 0; height: 48px; border-radius: 15px;
+  display: grid; place-items: center; color: #0b2545;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .98) 0%, #eef5ff 55%, #d9e8ff 100%);
+  border: 2px solid rgba(150, 200, 255, .9);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7), inset 0 -6px 10px rgba(80, 140, 230, .18), 0 6px 10px -4px rgba(0, 50, 140, .35);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.tt-cap::after { content: ""; position: absolute; left: 6px; right: 14px; top: 4px; height: 10px; border-radius: 10px; background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0)); pointer-events: none; }
+.tt-cap svg { position: relative; z-index: 1; transition: transform .25s ease; }
+.to-top:hover .tt-key { transform: rotate(0deg) translateY(-3px); }
+.to-top:hover .tt-cap svg { transform: translateY(-2px); }
+.to-top:active .tt-cap { transform: translateY(5px); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7), inset 0 -3px 6px rgba(80, 140, 230, .18), 0 2px 4px -2px rgba(0, 50, 140, .35); }
+.to-top:focus-visible { outline: none; }
+.to-top:focus-visible .tt-cap { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 113, 227, .35); }
+@keyframes tt-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+html[data-theme="dark"] .tt-cap { background: linear-gradient(180deg, rgba(240, 246, 255, .96) 0%, #dce9ff 60%, #c4dbff 100%); }
+html[data-theme="dark"] .tt-base { box-shadow: inset 0 -5px 8px rgba(0, 30, 90, .45), inset 0 2px 3px rgba(255, 255, 255, .3), 0 12px 28px -8px rgba(41, 151, 255, .45); }
+@media (max-width: 833px) { .to-top { width: 54px; height: 54px; right: max(14px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } .tt-cap { height: 40px; border-radius: 13px; } .tt-base { top: 9px; border-radius: 15px; } .tt-cap svg { width: 19px; height: 19px; } }
+@media (prefers-reduced-motion: reduce) { .tt-key { animation: none; } .to-top, .tt-key, .tt-cap, .tt-cap svg { transition: none; } }
+@media print { .to-top { display: none; } }

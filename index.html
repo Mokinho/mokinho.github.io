@@ -30,8 +30,8 @@
 <script>try{if(sessionStorage.getItem("pl-seen"))document.documentElement.classList.add("pl-skip")}catch(e){}</script>
 <script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");document.querySelector('meta[name="theme-color"]').content="#000000"}}catch(e){}</script>
 <link rel="preload" as="image" href="assets/opt/brand-icon.webp">
-<link rel="stylesheet" href="site.css?v=dom1">
-<script src="site.js?v=dom1" defer></script>
+<link rel="stylesheet" href="site.css?v=top1">
+<script src="site.js?v=top1" defer></script>
 </head>
 <body>
 <div class="preloader" id="preloader" aria-hidden="true"><img class="pl-logo" src="assets/opt/brand-icon.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="sync"></div>
@@ -432,5 +432,8 @@
     <div class="footer-legal"><span>Copyright © 2026 Faiq Zharfan. All rights reserved.</span><a href="#top">Back to top</a></div>
   </div>
 </footer>
+<button class="to-top" type="button" aria-label="Back to top" hidden>
+  <span class="tt-key" aria-hidden="true"><span class="tt-base"></span><span class="tt-cap"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 18V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+</button>
 </body>
 </html>

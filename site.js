@@ -685,3 +685,20 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
+
+/* Back-to-top keycap: appears after the first screen, scrolls smoothly to the top. */
+(function () {
+  var btn = document.querySelector('.to-top');
+  if (!btn) return;
+  btn.hidden = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+  function update() { btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8); ticking = false; }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var target = document.querySelector('.gn-logo') || document.body;
+    setTimeout(function () { try { target.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 600);
+  });
+  update();
+})();
